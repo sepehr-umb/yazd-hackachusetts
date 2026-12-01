@@ -1,0 +1,28 @@
+{
+  "duration": 4.0,
+  "preroll": 1.0,
+  "cues": [
+    {
+      "at": 0,
+      "state": "listening"
+    },
+    {
+      "at": 1.4,
+      "state": "thinking"
+    },
+    {
+      "at": 2.8,
+      "state": "error"
+    }
+  ],
+  "overlays": [
+    {
+      "from": 0,
+      "to": 4.0,
+      "place": "top",
+      "kicker": "Before",
+      "title": "Flat 2D SDF face"
+    }
+  ],
+  "fps": 30
+}

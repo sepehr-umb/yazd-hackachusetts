@@ -1,0 +1,21 @@
+{
+  "duration": 4.0,
+  "preroll": 1.0,
+  "fadeOut": 1.0,
+  "cues": [
+    {
+      "at": 0,
+      "state": "listening"
+    }
+  ],
+  "overlays": [
+    {
+      "from": 0.2,
+      "to": 4.0,
+      "place": "bottom",
+      "caption": "yazd",
+      "sub": "github.com/sepehr-umb/yazd-hackachusetts"
+    }
+  ],
+  "fps": 30
+}

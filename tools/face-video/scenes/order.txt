@@ -1,0 +1,1 @@
+s01_title s02_before s03_after s04_states s05_farsi s06_english s07_tech s08_end

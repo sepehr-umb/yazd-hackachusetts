@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
 import { readFileSync, renameSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import puppeteer from "puppeteer-core";
 
 const [sceneFile, outFile, pageUrl = "http://localhost:5173/render.html"] = process.argv.slice(2);
@@ -7,7 +8,11 @@ const scene = JSON.parse(readFileSync(sceneFile, "utf8"));
 const width = scene.width ?? 1920;
 const height = scene.height ?? 1080;
 const frames = Math.round(scene.duration * scene.fps);
-if (scene.audio?.file) scene.audio.base64 = readFileSync(scene.audio.file).toString("base64");
+if (scene.audio?.file) {
+  scene.audio.base64 = readFileSync(resolve(dirname(sceneFile), scene.audio.file)).toString(
+    "base64",
+  );
+}
 
 const browser = await puppeteer.launch({
   executablePath: process.env.CHROME_PATH ?? "/usr/bin/google-chrome",

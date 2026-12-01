@@ -1,0 +1,23 @@
+{
+  "duration": 8.0,
+  "preroll": 1.0,
+  "shift": 16,
+  "yawSweep": 0.45,
+  "cues": [
+    {
+      "at": 0,
+      "state": "idle"
+    }
+  ],
+  "overlays": [
+    {
+      "from": 0.2,
+      "to": 8.0,
+      "place": "left",
+      "kicker": "Under the hood",
+      "title": "One fragment shader",
+      "sub": "Sphere tracing over smooth-min SDFs\nSoft shadows and ambient occlusion\nWrap lighting for subsurface skin\nAnalytic eyes with gaze and saccades\nJaw, lips and lids driven by uniforms\nEvery input unit-tested, test-first"
+    }
+  ],
+  "fps": 30
+}

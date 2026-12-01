@@ -1,0 +1,30 @@
+{
+  "duration": 5.4,
+  "preroll": 0.5,
+  "cues": [
+    {
+      "at": 0,
+      "state": "speaking"
+    }
+  ],
+  "audio": {
+    "file": "../audio/en.wav",
+    "at": 0.5
+  },
+  "overlays": [
+    {
+      "from": 0,
+      "to": 5.4,
+      "place": "top",
+      "kicker": "Any language",
+      "title": "No phonemes. Just the sound."
+    },
+    {
+      "from": 0.4,
+      "to": 5.1,
+      "place": "bottom",
+      "caption": "I understand any language, and my face follows my voice."
+    }
+  ],
+  "fps": 30
+}

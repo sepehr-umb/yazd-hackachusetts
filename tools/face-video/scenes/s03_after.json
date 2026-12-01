@@ -1,0 +1,22 @@
+{
+  "duration": 4.5,
+  "preroll": 1.0,
+  "yawSweep": 0.38,
+  "cues": [
+    {
+      "at": 0,
+      "state": "idle"
+    }
+  ],
+  "overlays": [
+    {
+      "from": 0,
+      "to": 4.5,
+      "place": "top",
+      "kicker": "After",
+      "title": "Sphere-traced 3D head",
+      "sub": "Same rig. Same uniforms. New renderer."
+    }
+  ],
+  "fps": 30
+}

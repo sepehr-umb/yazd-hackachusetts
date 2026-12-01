@@ -1,0 +1,23 @@
+{
+  "duration": 4.5,
+  "preroll": 1.5,
+  "shift": 16,
+  "fadeIn": 0.8,
+  "cues": [
+    {
+      "at": 0,
+      "state": "idle"
+    }
+  ],
+  "overlays": [
+    {
+      "from": 0.4,
+      "to": 4.5,
+      "place": "left",
+      "kicker": "Computer Graphics · Final project",
+      "title": "A face for a voice-first assistant",
+      "sub": "yazd · Sepehr · UMass Boston"
+    }
+  ],
+  "fps": 30
+}

@@ -1,0 +1,32 @@
+{
+  "duration": 6.3,
+  "preroll": 1.0,
+  "cues": [
+    {
+      "at": 0,
+      "state": "speaking"
+    }
+  ],
+  "audio": {
+    "file": "../audio/fa.wav",
+    "at": 0.6
+  },
+  "overlays": [
+    {
+      "from": 0,
+      "to": 6.3,
+      "place": "top",
+      "kicker": "Speaking",
+      "title": "Lip sync from the audio spectrum"
+    },
+    {
+      "from": 0.5,
+      "to": 6.0,
+      "place": "bottom",
+      "caption": "سلام! من یزد هستم. به کی زنگ بزنم؟",
+      "sub": "Hi! I'm yazd. Who should I call?",
+      "rtl": true
+    }
+  ],
+  "fps": 30
+}
