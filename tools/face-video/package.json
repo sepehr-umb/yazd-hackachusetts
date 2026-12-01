@@ -1,0 +1,9 @@
+{
+  "name": "face-video",
+  "private": true,
+  "type": "module",
+  "description": "Renders the yazd face offline to video, frame by frame, from a scene file and an optional voice clip.",
+  "dependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}
