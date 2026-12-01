@@ -66,4 +66,19 @@ describe("createFaceAnimator", () => {
     runFor(3, (dt) => (peak = Math.max(peak, animator.update(dt, null).blink)));
     expect(peak).toBeGreaterThan(0.9);
   });
+
+  it("sways the head gently while idle", () => {
+    const animator = createFaceAnimator({ random: () => 0.5 });
+    const yaws: number[] = [];
+    runFor(4, (dt) => yaws.push(animator.update(dt, null).headYaw));
+    expect(Math.max(...yaws) - Math.min(...yaws)).toBeGreaterThan(0.01);
+  });
+
+  it("turns the head toward the thinking pose", () => {
+    const animator = createFaceAnimator({ random: () => 0.5 });
+    animator.apply({ type: "state", state: "thinking" });
+    let face = animator.update(FRAME, null);
+    runFor(2, (dt) => (face = animator.update(dt, null)));
+    expect(face.gazeY).toBeGreaterThan(0.3);
+  });
 });

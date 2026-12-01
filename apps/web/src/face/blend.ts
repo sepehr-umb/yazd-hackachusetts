@@ -10,11 +10,9 @@ export function blendFace(
   dt: number,
   rate: number,
 ): FaceParams {
-  return {
-    mouthOpen: easeToward(current.mouthOpen, target.mouthOpen, dt, rate),
-    mouthWidth: easeToward(current.mouthWidth, target.mouthWidth, dt, rate),
-    mouthRound: easeToward(current.mouthRound, target.mouthRound, dt, rate),
-    blink: easeToward(current.blink, target.blink, dt, rate),
-    browRaise: easeToward(current.browRaise, target.browRaise, dt, rate),
-  };
+  const next = { ...current };
+  for (const key of Object.keys(target) as (keyof FaceParams)[]) {
+    next[key] = easeToward(current[key], target[key], dt, rate);
+  }
+  return next;
 }

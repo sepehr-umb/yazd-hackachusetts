@@ -4,4 +4,9 @@ export type FaceParams = {
   mouthRound: number;
   blink: number;
   browRaise: number;
+  headYaw: number;
+  headPitch: number;
+  headRoll: number;
+  gazeX: number;
+  gazeY: number;
 };

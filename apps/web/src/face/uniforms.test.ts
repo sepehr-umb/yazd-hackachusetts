@@ -8,6 +8,11 @@ const face: FaceParams = {
   mouthRound: 0.2,
   blink: 0.5,
   browRaise: -0.4,
+  headYaw: 0.1,
+  headPitch: -0.05,
+  headRoll: 0.02,
+  gazeX: -0.3,
+  gazeY: 0.6,
 };
 
 describe("uniformsFor", () => {
@@ -18,6 +23,11 @@ describe("uniformsFor", () => {
       uMouthRound: 0.2,
       uBlink: 0.5,
       uBrowRaise: -0.4,
+      uHeadYaw: 0.1,
+      uHeadPitch: -0.05,
+      uHeadRoll: 0.02,
+      uGazeX: -0.3,
+      uGazeY: 0.6,
       uTime: 12.5,
     });
   });

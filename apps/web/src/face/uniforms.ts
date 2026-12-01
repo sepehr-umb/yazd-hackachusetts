@@ -6,6 +6,11 @@ export type FaceUniforms = {
   uMouthRound: number;
   uBlink: number;
   uBrowRaise: number;
+  uHeadYaw: number;
+  uHeadPitch: number;
+  uHeadRoll: number;
+  uGazeX: number;
+  uGazeY: number;
   uTime: number;
 };
 
@@ -16,6 +21,11 @@ export function uniformsFor(face: FaceParams, time: number): FaceUniforms {
     uMouthRound: face.mouthRound,
     uBlink: face.blink,
     uBrowRaise: face.browRaise,
+    uHeadYaw: face.headYaw,
+    uHeadPitch: face.headPitch,
+    uHeadRoll: face.headRoll,
+    uGazeX: face.gazeX,
+    uGazeY: face.gazeY,
     uTime: time,
   };
 }

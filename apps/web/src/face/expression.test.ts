@@ -25,4 +25,29 @@ describe("expressionFor", () => {
     expect(error.browRaise).toBeLessThan(0);
     expect(error.mouthWidth).toBeLessThan(expressionFor("idle").mouthWidth);
   });
+
+  it("idle faces the camera and looks straight ahead", () => {
+    expect(expressionFor("idle")).toMatchObject({
+      headYaw: 0,
+      headPitch: 0,
+      headRoll: 0,
+      gazeX: 0,
+      gazeY: 0,
+    });
+  });
+
+  it("listening tilts the head toward the speaker", () => {
+    expect(Math.abs(expressionFor("listening").headRoll)).toBeGreaterThan(0);
+  });
+
+  it("thinking looks up and away", () => {
+    const thinking = expressionFor("thinking");
+    expect(thinking.gazeY).toBeGreaterThan(0);
+    expect(thinking.gazeX).not.toBe(0);
+    expect(thinking.headPitch).toBeGreaterThan(0);
+  });
+
+  it("error drops the head", () => {
+    expect(expressionFor("error").headPitch).toBeLessThan(0);
+  });
 });

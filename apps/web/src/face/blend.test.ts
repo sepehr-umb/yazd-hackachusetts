@@ -17,8 +17,30 @@ describe("easeToward", () => {
 });
 
 describe("blendFace", () => {
-  const from: FaceParams = { mouthOpen: 0, mouthWidth: 0, mouthRound: 0, blink: 0, browRaise: 0 };
-  const to: FaceParams = { mouthOpen: 1, mouthWidth: 1, mouthRound: 1, blink: 1, browRaise: -1 };
+  const from: FaceParams = {
+    mouthOpen: 0,
+    mouthWidth: 0,
+    mouthRound: 0,
+    blink: 0,
+    browRaise: 0,
+    headYaw: 0,
+    headPitch: 0,
+    headRoll: 0,
+    gazeX: 0,
+    gazeY: 0,
+  };
+  const to: FaceParams = {
+    mouthOpen: 1,
+    mouthWidth: 1,
+    mouthRound: 1,
+    blink: 1,
+    browRaise: -1,
+    headYaw: 1,
+    headPitch: 1,
+    headRoll: 1,
+    gazeX: 1,
+    gazeY: 1,
+  };
 
   it("eases every param toward its own target", () => {
     const next = blendFace(from, to, 0.1, 10);
@@ -27,5 +49,9 @@ describe("blendFace", () => {
     expect(next.mouthRound).toBeGreaterThan(0);
     expect(next.blink).toBeGreaterThan(0);
     expect(next.browRaise).toBeLessThan(0);
+    for (const key of ["headYaw", "headPitch", "headRoll", "gazeX", "gazeY"] as const) {
+      expect(next[key]).toBeGreaterThan(0);
+      expect(next[key]).toBeLessThan(1);
+    }
   });
 });

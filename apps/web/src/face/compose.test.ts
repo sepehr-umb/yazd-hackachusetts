@@ -8,6 +8,11 @@ const base: FaceParams = {
   mouthRound: 0.1,
   blink: 0,
   browRaise: 0.2,
+  headYaw: 0.1,
+  headPitch: 0,
+  headRoll: 0,
+  gazeX: 0.2,
+  gazeY: 0,
 };
 const silent = { open: 0, width: 1, round: 0 };
 
