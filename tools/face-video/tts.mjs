@@ -1,15 +1,18 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const env = Object.fromEntries(
-  readFileSync(join(here, "../../.env"), "utf8")
+const envFile = join(here, "../../.env");
+const fileEnv = Object.fromEntries(
+  (existsSync(envFile) ? readFileSync(envFile, "utf8") : "")
     .split("\n")
     .map((line) => line.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/))
     .filter(Boolean)
     .map(([, key, value]) => [key, value.replace(/^["']|["']$/g, "")]),
 );
+const env = { ...fileEnv, ...process.env };
+mkdirSync(join(here, "audio"), { recursive: true });
 
 const apiKey = env.OPENROUTER_API_KEY;
 if (!apiKey) throw new Error("OPENROUTER_API_KEY is missing from .env");
