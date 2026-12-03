@@ -22,11 +22,11 @@ vec2 march(vec3 ro, vec3 rd) {
 
 float softShadow(vec3 ro, vec3 rd) {
   float result = 1.0;
-  float t = 0.04;
-  for (int i = 0; i < 64; i++) {
+  float t = 0.03 + 0.03 * hash(gl_FragCoord.xy);
+  for (int i = 0; i < 96; i++) {
     float h = sdf(ro + rd * t);
-    result = min(result, 4.0 * h / t);
-    t += clamp(h, 0.006, 0.07);
+    result = min(result, 3.0 * h / t);
+    t += clamp(h, 0.004, 0.035) * (0.8 + 0.4 * hash(gl_FragCoord.yx + t));
     if (result < 0.005 || t > 2.5) break;
   }
   result = clamp(result, 0.0, 1.0);
@@ -64,10 +64,10 @@ vec3 shade(vec3 pos, vec3 rd, float material) {
   vec3 fillDir = normalize(vec3(0.8, 0.1, 0.5));
   vec3 rimDir = normalize(vec3(0.3, 0.6, -0.9));
   vec3 keyColor = vec3(1.3, 1.12, 0.95);
-  vec3 fillColor = vec3(0.28, 0.3, 0.42);
+  vec3 fillColor = vec3(0.36, 0.37, 0.48);
   vec3 rimColor = vec3(0.8, 0.85, 1.1);
 
-  float shadow = softShadow(pos + n * 0.012, keyDir);
+  float shadow = mix(0.22, 1.0, softShadow(pos + n * 0.012, keyDir));
   float skinLike = material == SKIN ? 1.0 : 0.0;
   float wrap = mix(0.0, 0.35, skinLike);
   float ndl = dot(n, keyDir);
