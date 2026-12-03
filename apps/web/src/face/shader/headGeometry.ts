@@ -2,9 +2,9 @@ export const headGeometry = `
 float nose(vec3 p) {
   vec3 n = vec3(p.x * 1.15, p.y, p.z);
   float ridge = sdRoundCone(n, vec3(0.0, 0.07, 0.712), vec3(0.0, -0.265, 0.865), 0.03, 0.062);
-  float base = sdEllipsoid(n - vec3(0.0, -0.305, 0.8), vec3(0.095, 0.042, 0.06));
+  float base = sdEllipsoid(n - vec3(0.0, -0.305, 0.795), vec3(0.125, 0.044, 0.062));
   float d = smin(ridge, base, 0.045) * 0.87;
-  float nostrils = sdEllipsoid(vec3(abs(p.x), p.y, p.z) - vec3(0.036, -0.352, 0.818), vec3(0.018, 0.008, 0.022));
+  float nostrils = sdEllipsoid(vec3(abs(p.x), p.y, p.z) - vec3(0.04, -0.352, 0.815), vec3(0.02, 0.008, 0.024));
   return smax(d, -nostrils, 0.012);
 }
 
@@ -17,6 +17,8 @@ float upperFace(vec3 p, vec3 m) {
   d = smin(d, sdEllipsoid(q - vec3(0.25, 0.19 + browLift * 0.6, 0.62), vec3(0.16, 0.055, 0.12)), 0.1);
   d = smax(d, -sdEllipsoid(q - vec3(0.265, 0.055, 0.78), vec3(0.135, 0.095, 0.11)), 0.06);
   d = smin(d, sdEllipsoid(q - vec3(0.18, -0.2, 0.65), vec3(0.1, 0.11, 0.1)), 0.09);
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.29, 0.655), vec3(0.23, 0.12, 0.125)), 0.1);
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.1, 0.655), vec3(0.17, 0.2, 0.1)), 0.1);
   d = smin(d, nose(p), 0.05);
   float ear = sdEllipsoid(q - vec3(0.615, -0.0, -0.03), vec3(0.075, 0.215, 0.13));
   ear = smax(ear, -sdEllipsoid(q - vec3(0.665, -0.01, 0.0), vec3(0.038, 0.13, 0.07)), 0.03);
