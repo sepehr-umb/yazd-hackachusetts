@@ -30,15 +30,14 @@ out vec4 outColor;
 
 const float SKIN = 1.0;
 const float EYE = 3.0;
-const float HAIR = 4.0;
 const float TEETH = 5.0;
 const float MOUTH = 6.0;
 const float TONGUE = 7.0;
 const float CLOTH = 8.0;
 
 const vec3 PIVOT = vec3(0.0, -0.85, -0.1);
-const vec3 EYE_CENTER = vec3(0.255, 0.122, 0.645);
-const float EYE_RADIUS = 0.114;
+const vec3 EYE_CENTER = vec3(0.255, 0.06, 0.588);
+const float EYE_RADIUS = 0.112;
 
 mat3 headRotation;
 float jawDrop;
@@ -59,7 +58,7 @@ const main = `void main() {
   smileCurve = (uMouthWidth - 0.45) * 1.6 * (1.0 - uMouthOpen) * (1.0 - uMouthRound);
   worry = max(-uBrowRaise, 0.0);
   browLift = uBrowRaise * 0.05;
-  float lidOpen = -0.32 - 0.25 * max(uBrowRaise, 0.0) + 0.3 * worry;
+  float lidOpen = -0.28 - 0.12 * max(uBrowRaise, 0.0) + 0.3 * worry;
   lidUpper = mix(lidOpen, 1.62, uBlink);
   lidLower = mix(-0.72, -0.45, uBlink);
 

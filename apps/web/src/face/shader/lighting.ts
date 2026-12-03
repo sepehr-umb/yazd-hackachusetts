@@ -69,7 +69,6 @@ vec3 shade(vec3 pos, vec3 rd, float material) {
 
   float shadow = softShadow(pos + n * 0.012, keyDir);
   float skinLike = material == SKIN ? 1.0 : 0.0;
-  float lip = material == SKIN ? lipMask(q) : 0.0;
   float wrap = mix(0.0, 0.35, skinLike);
   float ndl = dot(n, keyDir);
   float diffuse = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
@@ -85,8 +84,8 @@ vec3 shade(vec3 pos, vec3 rd, float material) {
   vec3 color = base * light;
 
   vec3 halfway = normalize(keyDir - rd);
-  float gloss = material == EYE ? 220.0 : lip > 0.5 ? 60.0 : material == TEETH ? 80.0 : material == HAIR ? 30.0 : 24.0;
-  float strength = material == EYE ? 1.4 : lip > 0.5 ? 0.3 : material == TEETH ? 0.3 : material == HAIR ? 0.12 : material == CLOTH ? 0.03 : 0.12;
+  float gloss = material == EYE ? 220.0 : material == TEETH ? 80.0 : 24.0;
+  float strength = material == EYE ? 1.4 : material == TEETH ? 0.3 : material == CLOTH ? 0.03 : 0.12;
   float fresnel = 0.04 + 0.96 * pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 5.0);
   color += keyColor * pow(clamp(dot(n, halfway), 0.0, 1.0), gloss) * strength * shadow * (0.5 + fresnel);
   if (material == EYE) {
