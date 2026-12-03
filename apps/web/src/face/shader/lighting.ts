@@ -25,7 +25,7 @@ float softShadow(vec3 ro, vec3 rd) {
   float t = 0.04;
   for (int i = 0; i < 64; i++) {
     float h = sdf(ro + rd * t);
-    result = min(result, 6.0 * h / t);
+    result = min(result, 4.0 * h / t);
     t += clamp(h, 0.006, 0.07);
     if (result < 0.005 || t > 2.5) break;
   }
@@ -60,7 +60,7 @@ vec3 shade(vec3 pos, vec3 rd, float material) {
   vec3 base = albedo(material, q);
   float ao = occlusion(pos, n);
 
-  vec3 keyDir = normalize(vec3(-0.45, 0.5, 0.85));
+  vec3 keyDir = normalize(vec3(-0.35, 0.45, 0.9));
   vec3 fillDir = normalize(vec3(0.8, 0.1, 0.5));
   vec3 rimDir = normalize(vec3(0.3, 0.6, -0.9));
   vec3 keyColor = vec3(1.3, 1.12, 0.95);

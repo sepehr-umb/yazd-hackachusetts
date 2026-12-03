@@ -6,10 +6,12 @@ float upperFace(vec3 p, vec3 m) {
   d = smin(d, sdEllipsoid(p - vec3(0.0, -0.1, 0.16), vec3(0.53, 0.62, 0.58)), 0.3);
   d = smin(d, sdEllipsoid(q - vec3(0.36, -0.02, 0.45), vec3(0.17, 0.11, 0.17)), 0.2);
   d = smin(d, sdEllipsoid(q - vec3(0.25, 0.19 + browLift * 0.6, 0.62), vec3(0.16, 0.055, 0.12)), 0.1);
-  d = smax(d, -sdEllipsoid(q - vec3(0.255, 0.055, 0.78), vec3(0.15, 0.1, 0.11)), 0.06);
+  d = smax(d, -sdEllipsoid(q - vec3(0.265, 0.055, 0.78), vec3(0.135, 0.095, 0.11)), 0.06);
+  d = smin(d, sdEllipsoid(q - vec3(0.18, -0.2, 0.65), vec3(0.1, 0.11, 0.1)), 0.09);
   d = smin(d, sdCapsule(p, vec3(0.0, 0.1, 0.73), vec3(0.0, -0.26, 0.88), 0.044), 0.07);
-  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.285, 0.87), vec3(0.064, 0.058, 0.064)), 0.05);
-  d = smin(d, sdEllipsoid(q - vec3(0.075, -0.32, 0.81), vec3(0.052, 0.042, 0.055)), 0.04);
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.2, 0.775), vec3(0.068, 0.12, 0.09)), 0.07);
+  d = smin(d, sdEllipsoid(p - vec3(0.0, -0.285, 0.872), vec3(0.062, 0.056, 0.062)), 0.035);
+  d = smin(d, sdEllipsoid(q - vec3(0.074, -0.315, 0.8), vec3(0.052, 0.044, 0.058)), 0.045);
   d = smax(d, -sdEllipsoid(q - vec3(0.042, -0.355, 0.85), vec3(0.022, 0.012, 0.03)), 0.015);
   float ear = sdEllipsoid(q - vec3(0.615, -0.0, -0.03), vec3(0.075, 0.215, 0.13));
   ear = smax(ear, -sdEllipsoid(q - vec3(0.665, -0.01, 0.0), vec3(0.038, 0.13, 0.07)), 0.03);
