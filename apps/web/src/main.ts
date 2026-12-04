@@ -14,7 +14,8 @@ const root = document.querySelector<HTMLElement>("#app");
 if (!root) throw new Error("Page markup is missing #app");
 
 const audioContext = new AudioContext();
-const events = createLiveEventSource({ url: eventsUrl(location) });
+const sessionQuery = `?session=${crypto.randomUUID()}`;
+const events = createLiveEventSource({ url: eventsUrl(location) + sessionQuery });
 const settings = createSettingsStore({ events, storage: localStorage });
 const speech = createSpeechPlayer({ events, context: audioContext, settings });
 const microphone = createMicrophone({
@@ -25,6 +26,11 @@ const microphone = createMicrophone({
 
 const profileStore = createProfileStore(browserStorage(() => localStorage));
 const getLanguage = () => profileStore.get().language;
+const fetchWithSettings: typeof fetch = (input, init) => {
+  const headers = new Headers(init?.headers);
+  headers.set("x-yazd-settings", JSON.stringify(settings.get()));
+  return fetch(input, { ...init, headers });
+};
 
 mountSurfaces({
   registry: surfaceRegistry,
@@ -32,8 +38,8 @@ mountSurfaces({
   root,
   context: {
     events,
-    requests: createRequestClient({ getLanguage }),
-    recordings: createRecordingClient({ getLanguage }),
+    requests: createRequestClient({ getLanguage, url: "/request" + sessionQuery, fetch: fetchWithSettings }),
+    recordings: createRecordingClient({ getLanguage, url: "/audio" + sessionQuery, fetch: fetchWithSettings }),
     microphone,
     chime: (kind) => playChime(audioContext, kind),
     speech,
