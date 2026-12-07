@@ -6,7 +6,7 @@ const RANGE_DB = 30;
 const VOICE_ON_BELOW_PEAK_DB = 25;
 const VOICE_OFF_BELOW_PEAK_DB = 35;
 const PEAK_DECAY_RATE = 0.4;
-const SPEECH_FLOOR_DB = -80;
+const SPEECH_FLOOR_DB = -55;
 
 export function createLevelTracker(): LevelTracker {
   let peak = -Infinity;

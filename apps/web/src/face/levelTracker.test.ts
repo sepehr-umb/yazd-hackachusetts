@@ -16,10 +16,10 @@ describe("createLevelTracker", () => {
 
   it("opens a quiet voice as wide as a loud one once it has adapted", () => {
     const quiet = createLevelTracker();
-    hold(quiet, -55, 1);
+    hold(quiet, -48, 1);
     const loud = createLevelTracker();
-    hold(loud, -25, 1);
-    expect(hold(quiet, -61, 0.1).level).toBeCloseTo(hold(loud, -31, 0.1).level, 1);
+    hold(loud, -18, 1);
+    expect(hold(quiet, -54, 0.1).level).toBeCloseTo(hold(loud, -24, 0.1).level, 1);
   });
 
   it("closes on a sharp dip, the way the lips close for p, b and m", () => {
@@ -38,8 +38,8 @@ describe("createLevelTracker", () => {
 
   it("stays voiced through a small dip instead of flickering", () => {
     const tracker = createLevelTracker();
-    hold(tracker, -35, 0.5);
-    expect(tracker.update(-58, FRAME).voiced).toBe(true);
+    hold(tracker, -20, 0.5);
+    expect(tracker.update(-43, FRAME).voiced).toBe(true);
   });
 
   it("does not call faint background noise speech", () => {
@@ -51,5 +51,12 @@ describe("createLevelTracker", () => {
     hold(tracker, -30, 0.5);
     hold(tracker, -Infinity, 1.5);
     expect(tracker.update(-45, FRAME).level).toBeLessThan(0.75);
+  });
+
+  it("ignores the faint hiss a recording has before the voice starts", () => {
+    const tracker = createLevelTracker();
+    const before = [-63, -66, -77, -75, -68].map((db) => tracker.update(db, FRAME));
+    expect(before.every((reading) => reading.level === 0 && !reading.voiced)).toBe(true);
+    expect(hold(tracker, -20, 0.1).level).toBeCloseTo(1, 2);
   });
 });
