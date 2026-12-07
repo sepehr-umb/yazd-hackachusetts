@@ -9,6 +9,7 @@ export function setupSpeechPlayer() {
   const analyser = {
     fftSize: 1024,
     frequencyBinCount: 4,
+    smoothingTimeConstant: 0.8,
     connectedTo: [] as unknown[],
     connect(node: unknown) {
       analyser.connectedTo.push(node);
@@ -16,6 +17,14 @@ export function setupSpeechPlayer() {
     },
     getByteFrequencyData(bins: Uint8Array) {
       bins.set([10, 20, 30, 40]);
+    },
+  };
+  const delay = {
+    delayTime: { value: 0 },
+    connectedTo: [] as unknown[],
+    connect(node: unknown) {
+      delay.connectedTo.push(node);
+      return node;
     },
   };
   const sourceNodes: Array<{ element: unknown; connectedTo: unknown[] }> = [];
@@ -26,6 +35,7 @@ export function setupSpeechPlayer() {
       log.push("resume");
     },
     createAnalyser: () => analyser,
+    createDelay: () => delay,
     createMediaElementSource: (element: unknown) => {
       const node = {
         element,
@@ -80,5 +90,16 @@ export function setupSpeechPlayer() {
   const player = createSpeechPlayer({ events, context, settings, createAudio });
   const emit = (event: AssistantEvent) => listeners.forEach((listener) => listener(event));
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
-  return { player, emit, settle, log, audios, sourceNodes, analyser, destination, listeners };
+  return {
+    player,
+    emit,
+    settle,
+    log,
+    audios,
+    sourceNodes,
+    analyser,
+    delay,
+    destination,
+    listeners,
+  };
 }

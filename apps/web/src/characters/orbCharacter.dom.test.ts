@@ -1,3 +1,4 @@
+import { speakingFrame } from "../face/speechSpectrumFixture";
 import { describe, expect, it } from "vitest";
 import { orbCharacter } from "./orbCharacter";
 import { createCharacterEnv } from "./testEnv";
@@ -35,7 +36,7 @@ describe("orb character", () => {
   it("animates from the shown state and the speech frames", () => {
     const { control, orb, runFrames } = mounted();
     control.state = "speaking";
-    control.speech = { bins: new Uint8Array(64).fill(255), hzPerBin: 100 };
+    control.speech = speakingFrame;
 
     runFrames(12);
 

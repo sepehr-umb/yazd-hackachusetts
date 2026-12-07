@@ -1,10 +1,11 @@
+import { speakingFrame } from "../face/speechSpectrumFixture";
 import type { AssistantState } from "@mahmood/contracts";
 import { describe, expect, it } from "vitest";
 import type { AudioFrame } from "../face/faceAnimator";
 import { createCompanionAnimator } from "./companionAnimator";
 import type { CompanionAnimator } from "./companionAnimator";
 
-const loud: AudioFrame = { bins: new Uint8Array(64).fill(255), hzPerBin: 100 };
+const loud: AudioFrame = speakingFrame;
 const STEP = 1 / 60;
 
 function run(

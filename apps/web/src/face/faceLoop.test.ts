@@ -1,3 +1,4 @@
+import { speakingFrame } from "./speechSpectrumFixture";
 import { describe, expect, it } from "vitest";
 import { createFaceAnimator } from "./faceAnimator";
 import { startFaceLoop } from "./faceLoop";
@@ -49,7 +50,7 @@ describe("startFaceLoop", () => {
   });
 
   it("feeds playback audio to the mouth", () => {
-    const loud = { bins: new Uint8Array(256).fill(230), hzPerBin: 50 };
+    const loud = speakingFrame;
     const { animator, drawn, frame } = harness({ getAudio: () => loud });
     animator.apply({ type: "state", state: "speaking" });
     for (let t = 0; t <= 500; t += 16) frame(t);

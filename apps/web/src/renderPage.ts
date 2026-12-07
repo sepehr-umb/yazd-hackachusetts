@@ -1,5 +1,6 @@
 import type { AssistantState } from "@mahmood/contracts";
 import { createFaceAnimator, createFaceRenderer } from "./face";
+import { MOUTH_LEAD_SECONDS } from "./face/lipSync";
 import { createOfflineSpectrum, type OfflineSpectrum } from "./face/offlineSpectrum";
 import { uniformsFor } from "./face/uniforms";
 
@@ -92,7 +93,8 @@ async function setup(scene: Scene) {
     }
     previous = time;
     const audioTime = scene.audio ? time - scene.audio.at : -1;
-    const audio = spectrum && audioTime >= 0 ? spectrum.at(audioTime) : null;
+    const heard = audioTime + MOUTH_LEAD_SECONDS;
+    const audio = spectrum && heard >= 0 ? spectrum.at(heard) : null;
     const face = animator.update(dt, audio);
     const sweep = scene.yawSweep ? scene.yawSweep * Math.sin(time * 0.9) : 0;
     if (paint) renderer.render(uniformsFor({ ...face, headYaw: face.headYaw + sweep }, time));

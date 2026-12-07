@@ -1,11 +1,19 @@
 import type { AssistantEventSource } from "../events/assistantEventSource";
 import type { AudioFrame } from "../face/faceAnimator";
+import { MOUTH_LEAD_SECONDS } from "../face/lipSync";
 import type { SettingsStore } from "../settings/settingsStore";
 
 export type PlaybackContext = Pick<
   AudioContext,
-  "sampleRate" | "destination" | "resume" | "createAnalyser" | "createMediaElementSource"
+  | "sampleRate"
+  | "destination"
+  | "resume"
+  | "createAnalyser"
+  | "createDelay"
+  | "createMediaElementSource"
 >;
+
+const ANALYSER_SMOOTHING = 0.25;
 
 export type SpeechPlayerConfig = {
   events: AssistantEventSource;
@@ -23,10 +31,15 @@ export function createSpeechPlayer({
   createAudio = () => new Audio(),
 }: SpeechPlayerConfig): SpeechPlayer {
   const analyser = context.createAnalyser();
-  analyser.connect(context.destination);
+  analyser.smoothingTimeConstant = ANALYSER_SMOOTHING;
+  const delay = context.createDelay(MOUTH_LEAD_SECONDS * 2);
+  delay.delayTime.value = MOUTH_LEAD_SECONDS;
+  delay.connect(context.destination);
   const bins = new Uint8Array(analyser.frequencyBinCount);
   const audio = createAudio();
-  context.createMediaElementSource(audio).connect(analyser);
+  const source = context.createMediaElementSource(audio);
+  source.connect(analyser);
+  source.connect(delay);
   let playing = false;
   let latest = 0;
 

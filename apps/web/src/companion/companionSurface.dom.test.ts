@@ -1,8 +1,9 @@
+import { speakingFrame } from "../face/speechSpectrumFixture";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createCompanionSurface } from "./companionSurface";
 import { mountCompanion as mounted } from "./companionHarness";
 
-const loud = { bins: new Uint8Array(64).fill(255), hzPerBin: 100 };
+const loud = speakingFrame;
 
 beforeEach(() => {
   vi.useFakeTimers();

@@ -1,3 +1,4 @@
+import { speakingFrame } from "./speechSpectrumFixture";
 import { describe, expect, it } from "vitest";
 import { createFaceAnimator } from "./faceAnimator";
 
@@ -44,7 +45,7 @@ describe("createFaceAnimator", () => {
   it("opens the mouth from playback audio", () => {
     const animator = createFaceAnimator({ random: () => 0.5 });
     animator.apply({ type: "state", state: "speaking" });
-    const loud = { bins: new Uint8Array(256).fill(230), hzPerBin: 50 };
+    const loud = speakingFrame;
     let face = animator.update(FRAME, loud);
     runFor(0.5, (dt) => (face = animator.update(dt, loud)));
     expect(face.mouthOpen).toBeGreaterThan(0.8);
@@ -53,7 +54,7 @@ describe("createFaceAnimator", () => {
   it("closes the mouth again when the audio stops", () => {
     const animator = createFaceAnimator({ random: () => 0.5 });
     animator.apply({ type: "state", state: "speaking" });
-    const loud = { bins: new Uint8Array(256).fill(230), hzPerBin: 50 };
+    const loud = speakingFrame;
     runFor(0.5, (dt) => animator.update(dt, loud));
     let face = animator.update(FRAME, null);
     runFor(1.5, (dt) => (face = animator.update(dt, null)));

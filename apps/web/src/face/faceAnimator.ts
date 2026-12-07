@@ -5,7 +5,7 @@ import { composeFace } from "./compose";
 import { expressionFor } from "./expression";
 import type { FaceParams } from "./faceParams";
 import { headMotion, withMotion } from "./motion";
-import { createMouthSmoother, mouthFromSpectrum, type MouthShape } from "./mouth";
+import { createLipSync } from "./lipSync";
 
 export type AudioFrame = { bins: ArrayLike<number>; hzPerBin: number };
 
@@ -16,14 +16,13 @@ export type FaceAnimator = {
 };
 
 const EXPRESSION_RATE = 6;
-const SILENT_MOUTH: MouthShape = { open: 0, width: 1, round: 0 };
 
 export function createFaceAnimator({ random }: { random?: () => number } = {}): FaceAnimator {
   let state: AssistantState = "idle";
   let expression = expressionFor(state);
   let elapsed = 0;
   const blink = createBlinkScheduler({ random });
-  const mouth = createMouthSmoother();
+  const lipSync = createLipSync();
 
   return {
     get state() {
@@ -35,8 +34,7 @@ export function createFaceAnimator({ random }: { random?: () => number } = {}): 
     update(dt, audio) {
       elapsed += dt;
       expression = blendFace(expression, expressionFor(state), dt, EXPRESSION_RATE);
-      const spoken = audio ? mouthFromSpectrum(audio.bins, audio.hzPerBin) : SILENT_MOUTH;
-      const face = composeFace(expression, mouth.update(spoken, dt), blink.update(dt));
+      const face = composeFace(expression, lipSync.update(audio, dt), blink.update(dt));
       return withMotion(face, headMotion(elapsed, face.mouthOpen));
     },
   };

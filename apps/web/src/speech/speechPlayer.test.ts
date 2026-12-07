@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { defaultSettings } from "@mahmood/contracts";
+import { MOUTH_LEAD_SECONDS } from "../face/lipSync";
 import { setupSpeechPlayer as setup } from "./speechPlayerFixture";
 
 describe("createSpeechPlayer", () => {
@@ -7,8 +8,8 @@ describe("createSpeechPlayer", () => {
     expect(setup().player.frame()).toBeNull();
   });
 
-  it("creates one audio element and one source node wired to the analyser", async () => {
-    const { emit, settle, audios, sourceNodes, analyser, destination } = setup();
+  it("creates one audio element whose source feeds the analyser and, through a delay, the speakers", async () => {
+    const { emit, settle, audios, sourceNodes, analyser, delay, destination } = setup();
 
     emit({ type: "speech", audioUrl: "/speech/one" });
     await settle();
@@ -18,10 +19,22 @@ describe("createSpeechPlayer", () => {
     expect(audios).toHaveLength(1);
     expect(sourceNodes).toHaveLength(1);
     expect(sourceNodes[0]?.element).toBe(audios[0]);
-    expect(sourceNodes[0]?.connectedTo).toEqual([analyser]);
-    expect(analyser.connectedTo).toEqual([destination]);
+    expect(sourceNodes[0]?.connectedTo).toEqual([analyser, delay]);
+    expect(delay.connectedTo).toEqual([destination]);
+    expect(analyser.connectedTo).toEqual([]);
     expect(audios[0]?.src).toBe("/speech/two");
     expect(audios[0]?.plays).toBe(2);
+  });
+
+  it("delays the voice by the mouth lead so the lips move just before the sound", () => {
+    const { delay } = setup();
+    expect(delay.delayTime.value).toBe(MOUTH_LEAD_SECONDS);
+    expect(MOUTH_LEAD_SECONDS).toBeGreaterThan(0.04);
+    expect(MOUTH_LEAD_SECONDS).toBeLessThan(0.12);
+  });
+
+  it("reads the spectrum with light smoothing so quick lip closures are not smeared away", () => {
+    expect(setup().analyser.smoothingTimeConstant).toBeLessThanOrEqual(0.3);
   });
 
   it("reports an audio frame while a clip plays and none once it ends", async () => {
