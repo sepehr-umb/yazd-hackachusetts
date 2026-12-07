@@ -29,7 +29,7 @@ float upperFace(vec3 p, vec3 m) {
 }
 
 float upperLip(vec3 m) {
-  return sdEllipsoid(m - vec3(0.0, -0.5, 0.765 + uMouthRound * 0.035), vec3(lipHalfWidth, 0.036, 0.04));
+  return sdEllipsoid(m - vec3(0.0, -0.5, 0.768 + uMouthRound * 0.035), vec3(lipHalfWidth, 0.044, 0.048));
 }
 
 float lowerFace(vec3 p) {
@@ -42,7 +42,7 @@ float lowerFace(vec3 p) {
 }
 
 float lowerLip(vec3 m) {
-  return sdEllipsoid(m - vec3(0.0, -0.565, 0.725 + uMouthRound * 0.035), vec3(lipHalfWidth * 0.9, 0.042, 0.042));
+  return sdEllipsoid(m - vec3(0.0, -0.567, 0.73 + uMouthRound * 0.035), vec3(lipHalfWidth * 0.9, 0.05, 0.05));
 }
 
 float mouthCavity(vec3 m) {
@@ -86,15 +86,23 @@ vec2 map(vec3 world) {
   float uLip = upperLip(m);
   float lLip = lowerLip(jm);
   float lips = min(uLip, lLip);
-  float face = smin(smin(upper, lower, 0.16), lips, 0.05);
+  float base = smin(upper, lower, 0.16);
+  float face = smin(base, lips, 0.018);
   float cavity = mouthCavity(m);
   face = smax(face, -cavity, 0.018);
   face = smin(face, eyelids(p), 0.025);
+  float brows = clayBrows(p);
+  float hair = clayHair(p);
+  float skin = face;
+  face = smin(smin(face, brows, 0.012), hair, 0.015);
   face += clayWobble(p);
   float neckJoin = smin(face, torso.x, 0.18);
 
   vec2 result = vec2(neckJoin, torso.x < face ? CLOTH : SKIN);
   if (result.y == SKIN) {
+    if (lips < base - 0.002 && cavity > 0.0) result.y = LIP;
+    if (brows < skin) result.y = BROW;
+    if (hair < min(skin, brows)) result.y = HAIR;
     if (cavity > -0.03 && cavity < 0.012 && face > -0.005) result.y = abs(cavity) < 0.006 ? MOUTH : result.y;
   }
   result = pick(result, vec2(teeth(m, jm), TEETH));

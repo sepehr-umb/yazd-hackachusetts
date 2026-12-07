@@ -5,13 +5,15 @@ vec3 eyeColor(vec3 q) {
   vec3 gaze = normalize(vec3(uGazeX * sign(q.x) * 0.45, uGazeY * 0.4, 1.0));
   float angle = acos(clamp(dot(local, gaze), -1.0, 1.0));
   vec3 sclera = vec3(0.93, 0.91, 0.87);
-  vec3 iris = vec3(0.32, 0.27, 0.24);
-  vec3 color = mix(iris, sclera, smoothstep(0.37, 0.41, angle));
-  return mix(vec3(0.05), color, smoothstep(0.15, 0.18, angle));
+  vec3 iris = vec3(0.22, 0.15, 0.11);
+  vec3 color = mix(iris, sclera, smoothstep(0.41, 0.45, angle));
+  return mix(vec3(0.03), color, smoothstep(0.21, 0.24, angle));
 }
 
 vec3 albedo(float material, vec3 q) {
   if (material == EYE) return eyeColor(q);
+  if (material == HAIR || material == BROW) return vec3(0.15, 0.08, 0.05) * (0.85 + 0.3 * noise3(q * 6.0));
+  if (material == LIP) return vec3(0.55, 0.16, 0.17) * (0.92 + 0.12 * noise3(q * 8.0));
   if (material == TEETH) return vec3(0.85, 0.83, 0.78);
   if (material == TONGUE) return vec3(0.5, 0.25, 0.25);
   if (material == MOUTH) return vec3(0.3, 0.12, 0.12);
