@@ -5,6 +5,7 @@ void main() {
 }
 `;
 
+import { clay } from "./shader/clay";
 import { headGeometry } from "./shader/headGeometry";
 import { marching, lighting } from "./shader/lighting";
 import { materials } from "./shader/materials";
@@ -53,6 +54,7 @@ const main = `void main() {
   vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution) / uResolution.y;
 
   headRotation = rotY(uHeadYaw) * rotX(-uHeadPitch) * rotZ(uHeadRoll);
+  boilOffset = vec3(fract(sin(uTime * 12.9898) * 43758.5453), fract(sin(uTime * 78.233) * 43758.5453), fract(sin(uTime * 37.719) * 43758.5453)) * 6.2831;
   jawDrop = uMouthOpen * 0.13;
   lipHalfWidth = mix(mix(0.12, 0.19, uMouthWidth), 0.075, uMouthRound);
   smileCurve = (uMouthWidth - 0.45) * 1.6 * (1.0 - uMouthOpen) * (1.0 - uMouthRound);
@@ -81,6 +83,7 @@ const main = `void main() {
 export const fragmentShader = [
   header,
   primitives,
+  clay,
   headGeometry,
   marching,
   materials,

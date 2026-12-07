@@ -1,4 +1,5 @@
 import type { AudioFrame, FaceAnimator } from "./faceAnimator";
+import { createStopMotion } from "./stopMotion";
 import { uniformsFor, type FaceUniforms } from "./uniforms";
 
 export type FaceLoopConfig = {
@@ -23,13 +24,14 @@ export function startFaceLoop({
   let handle = 0;
   let startMs: number | undefined;
   let previousMs = 0;
+  const stopMotion = createStopMotion();
 
   const onFrame = (timestampMs: number) => {
     startMs ??= timestampMs;
     const dt = Math.min((timestampMs - (previousMs || timestampMs)) / 1000, MAX_FRAME_SECONDS);
     previousMs = timestampMs;
     const time = (timestampMs - startMs) / 1000;
-    renderer.render(uniformsFor(animator.update(dt, getAudio()), time));
+    renderer.render(stopMotion.frame(uniformsFor(animator.update(dt, getAudio()), time)));
     handle = requestFrame(onFrame);
   };
 

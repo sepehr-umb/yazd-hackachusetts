@@ -55,8 +55,10 @@ vec3 background(vec2 uv) {
 }
 
 vec3 shade(vec3 pos, vec3 rd, float material) {
-  vec3 n = normalAt(pos);
   vec3 q = toHead(pos);
+  vec3 n = normalAt(pos);
+  float bump = material == SKIN ? 0.09 : material == CLOTH ? 0.06 : material == TEETH ? 0.01 : 0.0;
+  if (bump > 0.0) n = clayNormal(n, q, bump);
   vec3 base = albedo(material, q);
   float ao = occlusion(pos, n);
 
@@ -69,7 +71,7 @@ vec3 shade(vec3 pos, vec3 rd, float material) {
 
   float shadow = mix(0.22, 1.0, softShadow(pos + n * 0.012, keyDir));
   float skinLike = material == SKIN ? 1.0 : 0.0;
-  float wrap = mix(0.0, 0.35, skinLike);
+  float wrap = mix(0.2, 0.5, skinLike);
   float ndl = dot(n, keyDir);
   float diffuse = clamp((ndl + wrap) / (1.0 + wrap), 0.0, 1.0);
   vec3 scatter = vec3(1.0, 0.35, 0.22) * skinLike * smoothstep(-0.2, 0.25, ndl) * (1.0 - smoothstep(0.25, 0.7, ndl)) * 0.35;
@@ -84,8 +86,8 @@ vec3 shade(vec3 pos, vec3 rd, float material) {
   vec3 color = base * light;
 
   vec3 halfway = normalize(keyDir - rd);
-  float gloss = material == EYE ? 220.0 : material == TEETH ? 80.0 : 24.0;
-  float strength = material == EYE ? 1.4 : material == TEETH ? 0.3 : material == CLOTH ? 0.03 : 0.12;
+  float gloss = material == EYE ? 300.0 : material == TEETH ? 40.0 : 9.0;
+  float strength = material == EYE ? 1.8 : material == TEETH ? 0.15 : material == CLOTH ? 0.02 : 0.07;
   float fresnel = 0.04 + 0.96 * pow(1.0 - clamp(dot(n, -rd), 0.0, 1.0), 5.0);
   color += keyColor * pow(clamp(dot(n, halfway), 0.0, 1.0), gloss) * strength * shadow * (0.5 + fresnel);
   if (material == EYE) {

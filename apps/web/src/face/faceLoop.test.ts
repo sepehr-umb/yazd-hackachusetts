@@ -34,9 +34,20 @@ describe("startFaceLoop", () => {
   it("draws each frame with the clock in seconds since the first frame", () => {
     const { drawn, frame } = harness();
     frame(5000);
-    frame(5500);
+    frame(5600);
     frame(7000);
-    expect(drawn.map((uniforms) => uniforms.uTime)).toEqual([0, 0.5, 2]);
+    expect(drawn.map((uniforms) => uniforms.uTime)).toEqual([0, 0.6, 2]);
+  });
+
+  it("holds each pose for a stop-motion puppet frame", () => {
+    const { animator, drawn, frame } = harness();
+    animator.apply({ type: "state", state: "listening" });
+    frame(1000);
+    frame(1016);
+    frame(1070);
+    expect(drawn[1]).toEqual(drawn[0]);
+    expect(drawn[2]?.uTime).toBeCloseTo(1 / 15, 9);
+    expect(drawn[2]?.uBrowRaise).toBeGreaterThan(drawn[0]?.uBrowRaise ?? 0);
   });
 
   it("caps a long gap such as a hidden tab so the face never lurches", () => {

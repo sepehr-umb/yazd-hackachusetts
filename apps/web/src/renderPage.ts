@@ -2,6 +2,7 @@ import type { AssistantState } from "@mahmood/contracts";
 import { createFaceAnimator, createFaceRenderer } from "./face";
 import { MOUTH_LEAD_SECONDS } from "./face/lipSync";
 import { createOfflineSpectrum, type OfflineSpectrum } from "./face/offlineSpectrum";
+import { createStopMotion } from "./face/stopMotion";
 import { uniformsFor } from "./face/uniforms";
 
 type Overlay = {
@@ -80,6 +81,7 @@ async function setup(scene: Scene) {
   const spectrum = scene.audio ? await decode(scene.audio.base64) : null;
   const boxes = scene.overlays.map((overlay) => ({ overlay, box: buildOverlay(overlay) }));
   const animator = createFaceAnimator({ random: mulberry(7) });
+  const stopMotion = createStopMotion();
   const dt = 1 / scene.fps;
   const first = scene.cues[0];
   if (first) animator.apply({ type: "state", state: first.state });
@@ -97,7 +99,8 @@ async function setup(scene: Scene) {
     const audio = spectrum && heard >= 0 ? spectrum.at(heard) : null;
     const face = animator.update(dt, audio);
     const sweep = scene.yawSweep ? scene.yawSweep * Math.sin(time * 0.9) : 0;
-    if (paint) renderer.render(uniformsFor({ ...face, headYaw: face.headYaw + sweep }, time));
+    const held = stopMotion.frame(uniformsFor({ ...face, headYaw: face.headYaw + sweep }, time));
+    if (paint) renderer.render(held);
     for (const { overlay, box } of boxes)
       box.style.opacity = String(fade(time, overlay.from, overlay.to));
     if (curtain) curtain.style.opacity = String(curtainAt(scene, time));

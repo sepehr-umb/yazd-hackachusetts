@@ -90,6 +90,7 @@ vec2 map(vec3 world) {
   float cavity = mouthCavity(m);
   face = smax(face, -cavity, 0.018);
   face = smin(face, eyelids(p), 0.025);
+  face += clayWobble(p);
   float neckJoin = smin(face, torso.x, 0.18);
 
   vec2 result = vec2(neckJoin, torso.x < face ? CLOTH : SKIN);
