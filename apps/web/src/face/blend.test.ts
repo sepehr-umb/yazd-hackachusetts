@@ -29,6 +29,7 @@ describe("blendFace", () => {
     gazeX: 0,
     gazeY: 0,
     thought: 0,
+    thinkingFor: 0,
   };
   const to: FaceParams = {
     mouthOpen: 1,
@@ -42,6 +43,7 @@ describe("blendFace", () => {
     gazeX: 1,
     gazeY: 1,
     thought: 1,
+    thinkingFor: 0,
   };
 
   it("eases every param toward its own target", () => {

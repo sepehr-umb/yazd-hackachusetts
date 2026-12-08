@@ -21,6 +21,7 @@ export function createFaceAnimator({ random }: { random?: () => number } = {}): 
   let state: AssistantState = "idle";
   let expression = expressionFor(state);
   let elapsed = 0;
+  let thinkingFor = 0;
   const blink = createBlinkScheduler({ random });
   const lipSync = createLipSync();
 
@@ -33,9 +34,10 @@ export function createFaceAnimator({ random }: { random?: () => number } = {}): 
     },
     update(dt, audio) {
       elapsed += dt;
+      thinkingFor = state === "thinking" ? thinkingFor + dt : 0;
       expression = blendFace(expression, expressionFor(state), dt, EXPRESSION_RATE);
       const face = composeFace(expression, lipSync.update(audio, dt), blink.update(dt));
-      return withMotion(face, headMotion(elapsed, face.mouthOpen));
+      return { ...withMotion(face, headMotion(elapsed, face.mouthOpen)), thinkingFor };
     },
   };
 }

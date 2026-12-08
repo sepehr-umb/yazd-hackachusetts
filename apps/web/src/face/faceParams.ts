@@ -10,4 +10,5 @@ export type FaceParams = {
   gazeX: number;
   gazeY: number;
   thought: number;
+  thinkingFor: number;
 };

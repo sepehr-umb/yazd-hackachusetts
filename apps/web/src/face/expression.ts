@@ -13,6 +13,7 @@ const idle: FaceParams = {
   gazeX: 0,
   gazeY: 0,
   thought: 0,
+  thinkingFor: 0,
 };
 
 const expressions: Record<AssistantState, FaceParams> = {

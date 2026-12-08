@@ -14,6 +14,7 @@ const base: FaceParams = {
   gazeX: 0.2,
   gazeY: 0,
   thought: 0,
+  thinkingFor: 0,
 };
 const silent = { open: 0, width: 1, round: 0 };
 

@@ -30,7 +30,7 @@ export function uniformsFor(face: FaceParams, time: number): FaceUniforms {
     uGazeX: face.gazeX,
     uGazeY: face.gazeY,
     uThought: face.thought,
-    uDots: thinkingDots(time),
+    uDots: thinkingDots(face.thinkingFor),
     uTime: time,
   };
 }

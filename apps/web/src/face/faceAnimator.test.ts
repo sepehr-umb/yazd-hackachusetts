@@ -1,6 +1,7 @@
 import { speakingFrame } from "./speechSpectrumFixture";
 import { describe, expect, it } from "vitest";
 import { createFaceAnimator } from "./faceAnimator";
+import { uniformsFor } from "./uniforms";
 
 const FRAME = 1 / 60;
 
@@ -92,5 +93,16 @@ describe("createFaceAnimator", () => {
     animator.apply({ type: "state", state: "speaking" });
     runFor(1.5, (dt) => (face = animator.update(dt, null)));
     expect(face.thought).toBeLessThan(0.05);
+  });
+
+  it("starts the thinking dots at one every time thinking begins", () => {
+    const animator = createFaceAnimator({ random: () => 0.5 });
+    runFor(1.3, (dt) => animator.update(dt, null));
+    animator.apply({ type: "state", state: "thinking" });
+    const start = uniformsFor(animator.update(FRAME, null), 1.3);
+    let later = start;
+    runFor(0.5, (dt) => (later = uniformsFor(animator.update(dt, null), 1.8)));
+    expect(start.uDots).toBe(1);
+    expect(later.uDots).toBe(2);
   });
 });
