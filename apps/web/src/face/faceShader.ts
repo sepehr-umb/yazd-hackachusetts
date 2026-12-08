@@ -7,6 +7,7 @@ void main() {
 
 import { clay } from "./shader/clay";
 import { clayPieces } from "./shader/clayPieces";
+import { thoughtBubble } from "./shader/thoughtBubble";
 import { headGeometry } from "./shader/headGeometry";
 import { marching, lighting } from "./shader/lighting";
 import { materials } from "./shader/materials";
@@ -26,6 +27,8 @@ uniform float uHeadPitch;
 uniform float uHeadRoll;
 uniform float uGazeX;
 uniform float uGazeY;
+uniform float uThought;
+uniform float uDots;
 uniform float uTime;
 
 out vec4 outColor;
@@ -34,6 +37,8 @@ const float SKIN = 1.0;
 const float LIP = 2.0;
 const float HAIR = 4.0;
 const float BROW = 9.0;
+const float BUBBLE = 10.0;
+const float DOT = 11.0;
 const float EYE = 3.0;
 const float TEETH = 5.0;
 const float MOUTH = 6.0;
@@ -89,6 +94,7 @@ export const fragmentShader = [
   primitives,
   clay,
   clayPieces,
+  thoughtBubble,
   headGeometry,
   marching,
   materials,

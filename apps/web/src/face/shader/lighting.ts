@@ -57,7 +57,7 @@ vec3 background(vec2 uv) {
 vec3 shade(vec3 pos, vec3 rd, float material) {
   vec3 q = toHead(pos);
   vec3 n = normalAt(pos);
-  float bump = material == SKIN ? 0.09 : material == HAIR ? 0.12 : material == BROW ? 0.1 : material == LIP ? 0.05 : material == CLOTH ? 0.06 : material == TEETH ? 0.01 : 0.0;
+  float bump = material == SKIN ? 0.09 : material == HAIR ? 0.12 : material == BROW ? 0.1 : material == LIP ? 0.05 : material == BUBBLE ? 0.07 : material == DOT ? 0.03 : material == CLOTH ? 0.06 : material == TEETH ? 0.01 : 0.0;
   if (bump > 0.0) n = clayNormal(n, q, bump);
   vec3 base = albedo(material, q);
   float ao = occlusion(pos, n);

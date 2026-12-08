@@ -14,6 +14,8 @@ vec3 albedo(float material, vec3 q) {
   if (material == EYE) return eyeColor(q);
   if (material == HAIR || material == BROW) return vec3(0.15, 0.08, 0.05) * (0.85 + 0.3 * noise3(q * 6.0));
   if (material == LIP) return vec3(0.6, 0.24, 0.23) * (0.92 + 0.12 * noise3(q * 8.0));
+  if (material == BUBBLE) return vec3(0.93, 0.9, 0.82) * (0.94 + 0.08 * noise3(q * 5.0));
+  if (material == DOT) return vec3(0.12, 0.12, 0.17);
   if (material == TEETH) return vec3(0.85, 0.83, 0.78);
   if (material == TONGUE) return vec3(0.5, 0.25, 0.25);
   if (material == MOUTH) return vec3(0.3, 0.12, 0.12);

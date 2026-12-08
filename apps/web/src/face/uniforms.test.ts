@@ -13,6 +13,7 @@ const face: FaceParams = {
   headRoll: 0.02,
   gazeX: -0.3,
   gazeY: 0.6,
+  thought: 0.8,
 };
 
 describe("uniformsFor", () => {
@@ -28,6 +29,8 @@ describe("uniformsFor", () => {
       uHeadRoll: 0.02,
       uGazeX: -0.3,
       uGazeY: 0.6,
+      uThought: 0.8,
+      uDots: 1,
       uTime: 12.5,
     });
   });

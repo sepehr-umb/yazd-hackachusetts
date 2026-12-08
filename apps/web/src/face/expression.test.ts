@@ -50,4 +50,11 @@ describe("expressionFor", () => {
   it("error drops the head", () => {
     expect(expressionFor("error").headPitch).toBeLessThan(0);
   });
+
+  it("shows the thought bubble only while thinking", () => {
+    expect(expressionFor("thinking").thought).toBe(1);
+    for (const state of ["idle", "listening", "speaking", "error"] as const) {
+      expect(expressionFor(state).thought).toBe(0);
+    }
+  });
 });

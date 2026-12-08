@@ -1,4 +1,5 @@
 import type { FaceParams } from "./faceParams";
+import { thinkingDots } from "./thoughtBubble";
 
 export type FaceUniforms = {
   uMouthOpen: number;
@@ -11,6 +12,8 @@ export type FaceUniforms = {
   uHeadRoll: number;
   uGazeX: number;
   uGazeY: number;
+  uThought: number;
+  uDots: number;
   uTime: number;
 };
 
@@ -26,6 +29,8 @@ export function uniformsFor(face: FaceParams, time: number): FaceUniforms {
     uHeadRoll: face.headRoll,
     uGazeX: face.gazeX,
     uGazeY: face.gazeY,
+    uThought: face.thought,
+    uDots: thinkingDots(time),
     uTime: time,
   };
 }

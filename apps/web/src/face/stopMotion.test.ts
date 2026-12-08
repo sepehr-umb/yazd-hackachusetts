@@ -14,6 +14,8 @@ function pose(uTime: number, uMouthOpen: number): FaceUniforms {
     uHeadRoll: 0,
     uGazeX: 0,
     uGazeY: 0,
+    uThought: 0,
+    uDots: 1,
     uTime,
   };
 }

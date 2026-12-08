@@ -9,4 +9,5 @@ export type FaceParams = {
   headRoll: number;
   gazeX: number;
   gazeY: number;
+  thought: number;
 };

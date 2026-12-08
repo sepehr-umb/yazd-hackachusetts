@@ -82,4 +82,15 @@ describe("createFaceAnimator", () => {
     runFor(2, (dt) => (face = animator.update(dt, null)));
     expect(face.gazeY).toBeGreaterThan(0.3);
   });
+
+  it("pops the thought bubble in while thinking and lets it go after", () => {
+    const animator = createFaceAnimator({ random: () => 0.5 });
+    animator.apply({ type: "state", state: "thinking" });
+    let face = animator.update(FRAME, null);
+    runFor(1, (dt) => (face = animator.update(dt, null)));
+    expect(face.thought).toBeGreaterThan(0.95);
+    animator.apply({ type: "state", state: "speaking" });
+    runFor(1.5, (dt) => (face = animator.update(dt, null)));
+    expect(face.thought).toBeLessThan(0.05);
+  });
 });

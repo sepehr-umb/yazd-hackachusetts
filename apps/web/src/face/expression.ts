@@ -12,6 +12,7 @@ const idle: FaceParams = {
   headRoll: 0,
   gazeX: 0,
   gazeY: 0,
+  thought: 0,
 };
 
 const expressions: Record<AssistantState, FaceParams> = {
@@ -26,6 +27,7 @@ const expressions: Record<AssistantState, FaceParams> = {
     headPitch: 0.1,
     gazeX: -0.6,
     gazeY: 0.6,
+    thought: 1,
   },
   speaking: { ...idle, mouthWidth: 0.7, browRaise: 0.15 },
   error: {

@@ -70,16 +70,14 @@ float eyelids(vec3 p) {
   return min(upper, lower);
 }
 
-vec2 pick(vec2 a, vec2 b) {
-  return a.x < b.x ? a : b;
-}
 
 vec2 map(vec3 world) {
   vec2 torso = vec2(sdEllipsoid(world - vec3(0.0, -1.86, -0.25), vec3(1.35, 0.7, 0.62)), CLOTH);
   vec3 p = toHead(world);
   float bound = length(p - vec3(0.0, -0.2, 0.0)) - 1.45;
+  vec2 bubble = thoughtBubbleAt(world);
   if (bound > 0.3) {
-    return pick(torso, vec2(bound, SKIN));
+    return pick(pick(torso, vec2(bound, SKIN)), bubble);
   }
   vec3 jawOffset = vec3(0.0, jawDrop, -jawDrop * 0.35);
   vec3 jawP = p + jawOffset;
@@ -113,6 +111,6 @@ vec2 map(vec3 world) {
   result = pick(result, vec2(teeth(m, jm), TEETH));
   result = pick(result, vec2(sdEllipsoid(jm - vec3(0.0, -0.573, 0.63), vec3(lipHalfWidth * 0.7, 0.03, 0.09)), TONGUE));
   result = pick(result, vec2(length(vec3(abs(p.x), p.y, p.z) - EYE_CENTER) - EYE_RADIUS, EYE));
-  return result;
+  return pick(result, bubble);
 }
 `;
