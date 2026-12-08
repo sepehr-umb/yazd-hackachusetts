@@ -29,7 +29,12 @@ float upperFace(vec3 p, vec3 m) {
 }
 
 float upperLip(vec3 m) {
-  return sdEllipsoid(m - vec3(0.0, -0.5, 0.768 + uMouthRound * 0.035), vec3(lipHalfWidth, 0.044, 0.048));
+  float z = 0.768 + uMouthRound * 0.035;
+  vec3 d = vec3(abs(m.x), m.y, m.z) - vec3(lipHalfWidth * 0.45, -0.497, z);
+  d.y += d.x * 0.24;
+  float wing = sdEllipsoid(d, vec3(lipHalfWidth * 0.6, 0.03, 0.042));
+  float tubercle = sdEllipsoid(m - vec3(0.0, -0.512, z + 0.006), vec3(0.03, 0.017, 0.03));
+  return smin(wing, tubercle, 0.02);
 }
 
 float lowerFace(vec3 p) {
@@ -42,7 +47,7 @@ float lowerFace(vec3 p) {
 }
 
 float lowerLip(vec3 m) {
-  return sdEllipsoid(m - vec3(0.0, -0.567, 0.73 + uMouthRound * 0.035), vec3(lipHalfWidth * 0.9, 0.05, 0.05));
+  return sdEllipsoid(m - vec3(0.0, -0.556, 0.748 + uMouthRound * 0.035), vec3(lipHalfWidth * 0.82, 0.038, 0.048));
 }
 
 float mouthCavity(vec3 m) {
@@ -87,7 +92,7 @@ vec2 map(vec3 world) {
   float lLip = lowerLip(jm);
   float lips = min(uLip, lLip);
   float base = smin(upper, lower, 0.16);
-  float face = smin(base, lips, 0.018);
+  float face = smin(base, lips, 0.03);
   float cavity = mouthCavity(m);
   face = smax(face, -cavity, 0.018);
   face = smin(face, eyelids(p), 0.025);

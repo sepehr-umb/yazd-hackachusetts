@@ -61,10 +61,10 @@ const main = `void main() {
   boilOffset = vec3(fract(sin(uTime * 12.9898) * 43758.5453), fract(sin(uTime * 78.233) * 43758.5453), fract(sin(uTime * 37.719) * 43758.5453)) * 6.2831;
   jawDrop = uMouthOpen * 0.13;
   lipHalfWidth = mix(mix(0.12, 0.19, uMouthWidth), 0.075, uMouthRound);
-  smileCurve = (uMouthWidth - 0.45) * 1.6 * (1.0 - uMouthOpen) * (1.0 - uMouthRound);
+  smileCurve = (uMouthWidth - 0.35) * 2.6 * (1.0 - uMouthOpen) * (1.0 - uMouthRound);
   worry = max(-uBrowRaise, 0.0);
   browLift = uBrowRaise * 0.05;
-  float lidOpen = -0.28 - 0.12 * max(uBrowRaise, 0.0) + 0.3 * worry;
+  float lidOpen = -0.36 - 0.12 * max(uBrowRaise, 0.0) + 0.3 * worry;
   lidUpper = mix(lidOpen, 1.62, uBlink);
   lidLower = mix(-0.72, -0.45, uBlink);
 
