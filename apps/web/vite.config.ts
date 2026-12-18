@@ -8,6 +8,7 @@ export default defineConfig({
       "/request": serverTarget,
       "/audio": serverTarget,
       "/speech": serverTarget,
+      "/say": serverTarget,
       "/events": { target: serverTarget, ws: true },
     },
   },

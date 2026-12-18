@@ -101,6 +101,19 @@ describe("createFakeEventSource", () => {
     ]);
   });
 
+  it("speaks a given clip and stops the cycle", () => {
+    const source = createFakeEventSource({ dwellMs: 1000, voices: ["/fa.wav"] });
+    const events = collect(source);
+    source.start();
+    source.speak("/speech/abc");
+    vi.advanceTimersByTime(5000);
+    expect(events).toEqual([
+      { type: "state", state: "idle" },
+      { type: "state", state: "speaking" },
+      { type: "speech", audioUrl: "/speech/abc" },
+    ]);
+  });
+
   it("picks the cycle up from the shown state", () => {
     const source = createFakeEventSource({ dwellMs: 1000 });
     const events = collect(source);

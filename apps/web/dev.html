@@ -31,6 +31,26 @@
         justify-content: center;
         padding: 0 16px;
       }
+      #say {
+        position: fixed;
+        top: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 8px;
+        width: min(640px, calc(100% - 32px));
+      }
+      #say input {
+        flex: 1;
+        font: inherit;
+        font-size: 18px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 2px solid #5c6aa8;
+        background: #1a2145;
+        color: #e8ecff;
+      }
+      #say button,
       #controls button {
         font: inherit;
         font-size: 16px;
@@ -41,6 +61,18 @@
         color: #e8ecff;
         cursor: pointer;
       }
+      #say button:disabled {
+        opacity: 0.5;
+      }
+      #status {
+        position: fixed;
+        top: 72px;
+        left: 0;
+        right: 0;
+        margin: 0;
+        text-align: center;
+        color: #ffb3a8;
+      }
       #controls button[aria-pressed="true"] {
         background: #ffd28a;
         border-color: #ffd28a;
@@ -50,6 +82,11 @@
   </head>
   <body>
     <canvas id="face"></canvas>
+    <form id="say">
+      <input id="line" dir="auto" autocomplete="off" placeholder="Type a line for him to say" />
+      <button>say</button>
+    </form>
+    <p id="status" role="status"></p>
     <div id="controls"></div>
     <script type="module" src="/src/devPage.ts"></script>
   </body>

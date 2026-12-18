@@ -8,6 +8,7 @@ import type { EventHub } from "./events/eventHub";
 import { createReplier } from "./failure/replier";
 import type { LlmClient, Orchestrator } from "./orchestrator";
 import { readLanguage, readLanguageHeader, readText } from "./readRequestBody";
+import { registerSayRoute } from "./speech/sayRoute";
 import { createSpeaker } from "./speech/speaker";
 import { createSpeechStore } from "./speech/speechStore";
 import type { SpeechStore } from "./speech/speechStore";
@@ -122,6 +123,8 @@ export function createServer({
     if (!audio) return reply.code(404).send();
     return reply.type(audio.mimeType).send(audio.data);
   });
+
+  registerSayRoute(app, { tts, speech });
 
   if (staticDir !== undefined) registerStaticSite(app, staticDir);
 

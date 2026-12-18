@@ -17,6 +17,16 @@ Open `http://localhost:5173/dev.html`. The buttons switch the face between state
 
 Turn your sound on. Every time the face speaks, it plays a real voice clip, Farsi then English, through the same speech player and lip sync the app uses. Browsers block sound until you click the page, so click any button first.
 
+### Make him say anything
+
+Type a line in the box at the top and press Enter. He thinks while the voice is made, then says it. This needs the server too, so run both:
+
+```bash
+npm run dev
+```
+
+The server turns the text into speech with `POST /say`. With `OPENROUTER_API_KEY`, `TTS_MODEL` and `TTS_VOICE` set in `.env`, it uses that voice. Without a key it answers every line with the same test clip, so the page still works.
+
 Tests:
 
 ```bash

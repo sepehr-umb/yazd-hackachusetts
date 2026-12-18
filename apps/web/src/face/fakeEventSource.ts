@@ -7,6 +7,7 @@ export type FakeEventSource = {
   start(): void;
   stop(): void;
   show(state: AssistantState): void;
+  speak(audioUrl: string): void;
 };
 
 export function createFakeEventSource({
@@ -50,6 +51,12 @@ export function createFakeEventSource({
       stop();
       index = assistantStates.indexOf(state);
       emitCurrentState();
+    },
+    speak(audioUrl) {
+      stop();
+      index = assistantStates.indexOf("speaking");
+      emit({ type: "state", state: "speaking" });
+      emit({ type: "speech", audioUrl });
     },
   };
 }

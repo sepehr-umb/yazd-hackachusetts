@@ -10,6 +10,8 @@ import {
   createFaceRenderer,
   startFaceLoop,
 } from "./face";
+import { createSayClient } from "./say/sayClient";
+import { sayLine } from "./say/sayLine";
 import { createSpeechPlayer } from "./speech/speechPlayer";
 
 const VOICES = ["/voices/fa.wav", "/voices/en.wav"];
@@ -17,7 +19,12 @@ const DWELL_MS = 5000;
 
 const canvas = document.querySelector<HTMLCanvasElement>("#face");
 const controls = document.querySelector<HTMLDivElement>("#controls");
-if (!canvas || !controls) throw new Error("Dev page markup is missing");
+const form = document.querySelector<HTMLFormElement>("#say");
+const line = document.querySelector<HTMLInputElement>("#line");
+const status = document.querySelector<HTMLParagraphElement>("#status");
+const sayButton = form?.querySelector("button");
+if (!canvas || !controls || !form || !line || !status || !sayButton)
+  throw new Error("Dev page markup is missing");
 
 const animator = createFaceAnimator();
 const source = createFakeEventSource({ dwellMs: DWELL_MS, voices: VOICES });
@@ -62,6 +69,21 @@ autoButton.addEventListener("click", () =>
   setAuto(autoButton.getAttribute("aria-pressed") !== "true"),
 );
 controls.append(autoButton);
+
+const client = createSayClient();
+
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const text = line.value.trim();
+  if (text === "") return;
+  setAuto(false);
+  status.textContent = "";
+  sayButton.disabled = true;
+  void sayLine(text, { source, client }).then((problem) => {
+    status.textContent = problem ?? "";
+    sayButton.disabled = false;
+  });
+});
 
 source.subscribe(handle);
 
