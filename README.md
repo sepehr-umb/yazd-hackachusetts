@@ -8,6 +8,7 @@ Built for my grandfather. He is nearly blind and speaks Farsi. He wants to call 
 - **Landing page:** https://yazd-hackachusetts-landing.vercel.app/
 - **Demo video:** VIDEO_LINK
 - **How we used Kiro:** [docs/kiro-writeup.md](docs/kiro-writeup.md)
+- **The face (CS460 final project):** [apps/web/src/face/README.md](apps/web/src/face/README.md)
 
 Hackachusetts 2026, Healthcare & Biotech track.
 
