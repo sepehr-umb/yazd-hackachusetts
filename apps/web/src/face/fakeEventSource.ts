@@ -1,4 +1,4 @@
-import { assistantStates, type AssistantEvent } from "@mahmood/contracts";
+import { assistantStates, type AssistantEvent, type AssistantState } from "@mahmood/contracts";
 
 export type EventListener = (event: AssistantEvent) => void;
 
@@ -6,17 +6,31 @@ export type FakeEventSource = {
   subscribe(listener: EventListener): () => void;
   start(): void;
   stop(): void;
+  show(state: AssistantState): void;
 };
 
 export function createFakeEventSource({
   dwellMs = 3000,
-}: { dwellMs?: number } = {}): FakeEventSource {
+  voices = [],
+}: { dwellMs?: number; voices?: readonly string[] } = {}): FakeEventSource {
   const listeners = new Set<EventListener>();
   let index = 0;
+  let spoken = 0;
   let timer: ReturnType<typeof setInterval> | undefined;
 
   const emit = (event: AssistantEvent) => listeners.forEach((listener) => listener(event));
-  const emitCurrentState = () => emit({ type: "state", state: assistantStates[index] ?? "idle" });
+  const emitCurrentState = () => {
+    const state = assistantStates[index] ?? "idle";
+    emit({ type: "state", state });
+    const voice = voices[spoken % voices.length];
+    if (state !== "speaking" || voice === undefined) return;
+    spoken++;
+    emit({ type: "speech", audioUrl: voice });
+  };
+  const stop = () => {
+    clearInterval(timer);
+    timer = undefined;
+  };
 
   return {
     subscribe(listener) {
@@ -31,9 +45,11 @@ export function createFakeEventSource({
         emitCurrentState();
       }, dwellMs);
     },
-    stop() {
-      clearInterval(timer);
-      timer = undefined;
+    stop,
+    show(state) {
+      stop();
+      index = assistantStates.indexOf(state);
+      emitCurrentState();
     },
   };
 }

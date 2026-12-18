@@ -1,21 +1,31 @@
-import { assistantStates, type AssistantEvent, type AssistantState } from "@mahmood/contracts";
+import {
+  assistantStates,
+  defaultSettings,
+  type AssistantEvent,
+  type AssistantState,
+} from "@mahmood/contracts";
 import {
   createFakeEventSource,
   createFaceAnimator,
   createFaceRenderer,
-  fakeSpectrum,
   startFaceLoop,
 } from "./face";
+import { createSpeechPlayer } from "./speech/speechPlayer";
 
-const SPECTRUM_BINS = 256;
-const SPECTRUM_HZ_PER_BIN = 50;
+const VOICES = ["/voices/fa.wav", "/voices/en.wav"];
+const DWELL_MS = 5000;
 
 const canvas = document.querySelector<HTMLCanvasElement>("#face");
 const controls = document.querySelector<HTMLDivElement>("#controls");
 if (!canvas || !controls) throw new Error("Dev page markup is missing");
 
 const animator = createFaceAnimator();
-const source = createFakeEventSource();
+const source = createFakeEventSource({ dwellMs: DWELL_MS, voices: VOICES });
+const speech = createSpeechPlayer({
+  events: source,
+  context: new AudioContext(),
+  settings: { get: () => defaultSettings },
+});
 
 const stateButtons = new Map<AssistantState, HTMLButtonElement>();
 const autoButton = document.createElement("button");
@@ -41,7 +51,7 @@ for (const state of assistantStates) {
   button.textContent = state;
   button.addEventListener("click", () => {
     setAuto(false);
-    handle({ type: "state", state });
+    source.show(state);
   });
   stateButtons.set(state, button);
   controls.append(button);
@@ -58,13 +68,7 @@ source.subscribe(handle);
 startFaceLoop({
   animator,
   renderer: createFaceRenderer(canvas),
-  getAudio: () =>
-    animator.state === "speaking"
-      ? {
-          bins: fakeSpectrum(performance.now() / 1000, SPECTRUM_BINS, SPECTRUM_HZ_PER_BIN),
-          hzPerBin: SPECTRUM_HZ_PER_BIN,
-        }
-      : null,
+  getAudio: speech.frame,
   requestFrame: (callback) => requestAnimationFrame(callback),
   cancelFrame: (handle) => cancelAnimationFrame(handle),
 });

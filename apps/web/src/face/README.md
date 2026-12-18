@@ -15,6 +15,8 @@ npm run dev -w @mahmood/web
 
 Open `http://localhost:5173/dev.html`. The buttons switch the face between states (idle, listening, thinking, speaking). "auto cycle" runs through them on its own.
 
+Turn your sound on. Every time the face speaks, it plays a real voice clip, Farsi then English, through the same speech player and lip sync the app uses. Browsers block sound until you click the page, so click any button first.
+
 Tests:
 
 ```bash

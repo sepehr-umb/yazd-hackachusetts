@@ -56,6 +56,64 @@ describe("createFakeEventSource", () => {
     ]);
   });
 
+  it("sends a voice clip each time it starts speaking, taking turns through the clips", () => {
+    const source = createFakeEventSource({ dwellMs: 1000, voices: ["/fa.wav", "/en.wav"] });
+    const events = collect(source);
+    source.start();
+    vi.advanceTimersByTime(10000);
+    const speeches = events.flatMap((event, i) =>
+      event.type === "speech" ? [{ url: event.audioUrl, after: events[i - 1] }] : [],
+    );
+    expect(speeches).toEqual([
+      { url: "/fa.wav", after: { type: "state", state: "speaking" } },
+      { url: "/en.wav", after: { type: "state", state: "speaking" } },
+    ]);
+  });
+
+  it("sends no speech without voice clips", () => {
+    const source = createFakeEventSource({ dwellMs: 1000 });
+    const events = collect(source);
+    source.start();
+    vi.advanceTimersByTime(10000);
+    expect(events.some((event) => event.type === "speech")).toBe(false);
+  });
+
+  it("shows a chosen state and stops the cycle", () => {
+    const source = createFakeEventSource({ dwellMs: 1000 });
+    const events = collect(source);
+    source.start();
+    source.show("thinking");
+    vi.advanceTimersByTime(5000);
+    expect(events).toEqual([
+      { type: "state", state: "idle" },
+      { type: "state", state: "thinking" },
+    ]);
+  });
+
+  it("speaks the next clip when speaking is shown", () => {
+    const source = createFakeEventSource({ voices: ["/fa.wav", "/en.wav"] });
+    const events = collect(source);
+    source.show("speaking");
+    source.show("speaking");
+    expect(events.filter((event) => event.type === "speech")).toEqual([
+      { type: "speech", audioUrl: "/fa.wav" },
+      { type: "speech", audioUrl: "/en.wav" },
+    ]);
+  });
+
+  it("picks the cycle up from the shown state", () => {
+    const source = createFakeEventSource({ dwellMs: 1000 });
+    const events = collect(source);
+    source.show("thinking");
+    source.start();
+    vi.advanceTimersByTime(1000);
+    expect(events.map((event) => event.type === "state" && event.state)).toEqual([
+      "thinking",
+      "thinking",
+      "speaking",
+    ]);
+  });
+
   it("stops delivering to a listener that unsubscribed", () => {
     const source = createFakeEventSource({ dwellMs: 1000 });
     const heard: AssistantEvent[] = [];

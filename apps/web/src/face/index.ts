@@ -2,7 +2,6 @@ export { createFaceAnimator } from "./faceAnimator";
 export type { AudioFrame, FaceAnimator } from "./faceAnimator";
 export { createFakeEventSource } from "./fakeEventSource";
 export type { FakeEventSource } from "./fakeEventSource";
-export { fakeSpectrum } from "./fakeSpectrum";
 export { startFaceLoop } from "./faceLoop";
 export type { FaceLoop } from "./faceLoop";
 export { createFaceRenderer } from "./faceRenderer";
