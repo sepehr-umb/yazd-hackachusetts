@@ -32,6 +32,9 @@ const speech = createSpeechPlayer({
   events: source,
   context: new AudioContext(),
   settings: { get: () => defaultSettings },
+  onFinished: () => {
+    if (autoButton.getAttribute("aria-pressed") !== "true") source.show("idle");
+  },
 });
 
 const stateButtons = new Map<AssistantState, HTMLButtonElement>();

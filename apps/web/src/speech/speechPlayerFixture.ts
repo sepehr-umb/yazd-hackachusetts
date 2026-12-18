@@ -3,8 +3,11 @@ import { createSettingsStore } from "../settings/settingsStore";
 import { createSpeechPlayer } from "./speechPlayer";
 import type { PlaybackContext } from "./speechPlayer";
 
-export function setupSpeechPlayer() {
+export function setupSpeechPlayer({
+  refuse = (): boolean => false,
+}: { refuse?: (src: string) => boolean } = {}) {
   const log: string[] = [];
+  let finished = 0;
   const destination = { name: "destination" };
   const analyser = {
     fftSize: 1024,
@@ -71,6 +74,9 @@ export function setupSpeechPlayer() {
         audio.plays += 1;
         audio.rateAtPlay.push(audio.playbackRate);
         log.push("play");
+        if (!refuse(audio.src)) return;
+        await new Promise((resolve) => setTimeout(resolve, 5));
+        throw new Error(`refused ${audio.src}`);
       },
       pause: () => {
         audio.paused += 1;
@@ -87,7 +93,15 @@ export function setupSpeechPlayer() {
     },
   };
   const settings = createSettingsStore({ events, storage: null });
-  const player = createSpeechPlayer({ events, context, settings, createAudio });
+  const player = createSpeechPlayer({
+    events,
+    context,
+    settings,
+    createAudio,
+    onFinished: () => {
+      finished += 1;
+    },
+  });
   const emit = (event: AssistantEvent) => listeners.forEach((listener) => listener(event));
   const settle = () => new Promise((resolve) => setTimeout(resolve, 0));
   return {
@@ -101,5 +115,6 @@ export function setupSpeechPlayer() {
     delay,
     destination,
     listeners,
+    finished: () => finished,
   };
 }

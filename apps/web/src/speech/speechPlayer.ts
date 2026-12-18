@@ -20,6 +20,7 @@ export type SpeechPlayerConfig = {
   context: PlaybackContext;
   settings: Pick<SettingsStore, "get">;
   createAudio?: () => HTMLAudioElement;
+  onFinished?: () => void;
 };
 
 export type SpeechPlayer = { frame(): AudioFrame | null; dispose(): void };
@@ -29,6 +30,7 @@ export function createSpeechPlayer({
   context,
   settings,
   createAudio = () => new Audio(),
+  onFinished = () => {},
 }: SpeechPlayerConfig): SpeechPlayer {
   const analyser = context.createAnalyser();
   analyser.smoothingTimeConstant = ANALYSER_SMOOTHING;
@@ -43,9 +45,12 @@ export function createSpeechPlayer({
   let playing = false;
   let latest = 0;
 
-  audio.onended = () => {
+  const finish = () => {
     playing = false;
+    onFinished();
   };
+
+  audio.onended = finish;
 
   const play = async (audioUrl: string) => {
     const ticket = ++latest;
@@ -56,7 +61,12 @@ export function createSpeechPlayer({
     audio.preservesPitch = true;
     audio.playbackRate = settings.get().speechRate;
     playing = true;
-    await audio.play();
+    try {
+      await audio.play();
+    } catch (error) {
+      if (ticket === latest) finish();
+      throw error;
+    }
   };
 
   const unsubscribe = events.subscribe((event) => {

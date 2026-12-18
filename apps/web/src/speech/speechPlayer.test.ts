@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { defaultSettings } from "@mahmood/contracts";
 import { MOUTH_LEAD_SECONDS } from "../face/lipSync";
 import { setupSpeechPlayer as setup } from "./speechPlayerFixture";
@@ -50,6 +50,38 @@ describe("createSpeechPlayer", () => {
     audios[0]?.onended?.();
 
     expect(player.frame()).toBeNull();
+  });
+
+  it("says when a clip finishes", async () => {
+    const { emit, settle, audios, finished } = setup();
+    emit({ type: "speech", audioUrl: "/speech/abc" });
+    await settle();
+
+    expect(finished()).toBe(0);
+    audios[0]?.onended?.();
+    expect(finished()).toBe(1);
+  });
+
+  it("treats a clip the browser refuses to play as finished", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { player, emit, finished } = setup({ refuse: () => true });
+    emit({ type: "speech", audioUrl: "/speech/abc" });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(player.frame()).toBeNull();
+    expect(finished()).toBe(1);
+  });
+
+  it("keeps playing the new clip when a replaced one is refused", async () => {
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const { player, emit, settle, finished } = setup({ refuse: (src) => src === "/speech/one" });
+    emit({ type: "speech", audioUrl: "/speech/one" });
+    await settle();
+    emit({ type: "speech", audioUrl: "/speech/two" });
+    await new Promise((resolve) => setTimeout(resolve, 20));
+
+    expect(player.frame()).not.toBeNull();
+    expect(finished()).toBe(0);
   });
 
   it("keeps pitch and uses the speech rate setting for each clip", async () => {
