@@ -29,7 +29,9 @@ export function createApp(env: Env, options: AppOptions = {}): FastifyInstance {
     bus: hub,
   });
   const staticDir =
-    options.staticDir !== undefined && existsSync(options.staticDir) ? options.staticDir : undefined;
+    options.staticDir !== undefined && existsSync(options.staticDir)
+      ? options.staticDir
+      : undefined;
   return createServer({
     orchestrator,
     hub,

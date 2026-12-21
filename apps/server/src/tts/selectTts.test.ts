@@ -8,7 +8,9 @@ function recordingFetch() {
   const fetchImpl: typeof fetch = async (input, init) => {
     urls.push(String(input));
     bodies.push(JSON.parse(String(init?.body)) as Record<string, unknown>);
-    return new Response(new Uint8Array(Buffer.from([5])), { headers: { "content-type": "audio/mpeg" } });
+    return new Response(new Uint8Array(Buffer.from([5])), {
+      headers: { "content-type": "audio/mpeg" },
+    });
   };
   return { fetchImpl, urls, bodies };
 }

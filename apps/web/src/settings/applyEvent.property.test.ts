@@ -14,18 +14,18 @@ const validState: fc.Arbitrary<Settings> = fc.record({
 });
 
 const inBoundsEvent: fc.Arbitrary<AssistantEvent> = fc.oneof(
-  fc.double({ min: 0.5, max: 1.5, noNaN: true }).map(
-    (value): AssistantEvent => ({ type: "setting_changed", name: "speechRate", value }),
-  ),
-  fc.constantFrom("small", "medium", "large", "extra-large").map(
-    (value): AssistantEvent => ({ type: "setting_changed", name: "captionSize", value }),
-  ),
-  fc.boolean().map(
-    (value): AssistantEvent => ({ type: "setting_changed", name: "highContrast", value }),
-  ),
-  fc.integer({ min: 800, max: 4000 }).map(
-    (value): AssistantEvent => ({ type: "setting_changed", name: "silenceWaitMs", value }),
-  ),
+  fc
+    .double({ min: 0.5, max: 1.5, noNaN: true })
+    .map((value): AssistantEvent => ({ type: "setting_changed", name: "speechRate", value })),
+  fc
+    .constantFrom("small", "medium", "large", "extra-large")
+    .map((value): AssistantEvent => ({ type: "setting_changed", name: "captionSize", value })),
+  fc
+    .boolean()
+    .map((value): AssistantEvent => ({ type: "setting_changed", name: "highContrast", value })),
+  fc
+    .integer({ min: 800, max: 4000 })
+    .map((value): AssistantEvent => ({ type: "setting_changed", name: "silenceWaitMs", value })),
 );
 
 const anyValue = fc.oneof(
@@ -43,10 +43,9 @@ const knownNameBadValue = fc
   .tuple(fc.constantFrom(...names), anyValue)
   .filter(([name, value]) => !isSettingValue(name, value));
 
-const invalidEvent: fc.Arbitrary<AssistantEvent> = fc.oneof(
-  fc.tuple(unknownName, anyValue),
-  knownNameBadValue,
-).map(([name, value]) => ({ type: "setting_changed", name, value }) as unknown as AssistantEvent);
+const invalidEvent: fc.Arbitrary<AssistantEvent> = fc
+  .oneof(fc.tuple(unknownName, anyValue), knownNameBadValue)
+  .map(([name, value]) => ({ type: "setting_changed", name, value }) as unknown as AssistantEvent);
 
 const mixedEvent = fc.oneof(inBoundsEvent, invalidEvent);
 

@@ -60,7 +60,11 @@ describe("orchestrator with the settings agent", () => {
 
     expect(result).toEqual({ status: "succeeded", agent: "settings", reply });
     expect(bus.events).not.toContainEqual(expect.objectContaining({ type: "setting_changed" }));
-    expect(bus.events).toContainEqual({ type: "tool_call", tool: "update_setting", status: "succeeded" });
+    expect(bus.events).toContainEqual({
+      type: "tool_call",
+      tool: "update_setting",
+      status: "succeeded",
+    });
     expect(bus.events.at(-1)).toEqual({ type: "state", state: "speaking" });
   });
 });

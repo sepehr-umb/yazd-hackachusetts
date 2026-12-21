@@ -28,7 +28,8 @@ export function createTranscriptReplayLlmClient(conversations: RecordedConversat
     async complete(request): Promise<LlmResponse> {
       const split = splitRequest(request);
       const conversation = conversations.find(
-        (candidate) => candidate.transcript === split.request && candidate.followUp === split.answer,
+        (candidate) =>
+          candidate.transcript === split.request && candidate.followUp === split.answer,
       );
       const response = conversation?.responses[stepOf(request, split)];
       if (!response) throw new Error(`No recorded response for "${split.answer ?? split.request}"`);

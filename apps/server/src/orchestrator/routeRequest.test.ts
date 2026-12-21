@@ -8,7 +8,12 @@ describe("routeRequest", () => {
       {
         stopReason: "tool_use",
         content: [
-          { type: "tool_use", id: "toolu_route_1", name: "route_to_agent", input: { agent: "settings" } },
+          {
+            type: "tool_use",
+            id: "toolu_route_1",
+            name: "route_to_agent",
+            input: { agent: "settings" },
+          },
         ],
       },
     ]);
@@ -47,7 +52,9 @@ describe("routeRequest", () => {
     it("describes the clock agent on exactly one line", async () => {
       const system = await routerSystem();
 
-      expect(system.split("clock: questions about the current time or the current day of the week.")).toHaveLength(2);
+      expect(
+        system.split("clock: questions about the current time or the current day of the week."),
+      ).toHaveLength(2);
       expect(system.match(/\bclock:/g)).toHaveLength(1);
     });
 

@@ -20,9 +20,7 @@ export const whitespace = fc
   .map((chars) => chars.join(""));
 export const word = fc.stringMatching(/^[A-Za-z0-9]{1,12}$/);
 export const maybeText = fc.option(fc.string(), { nil: undefined });
-export const providerBytes = fc
-  .uint8Array({ maxLength: 64 })
-  .map((bytes) => Buffer.from(bytes));
+export const providerBytes = fc.uint8Array({ maxLength: 64 }).map((bytes) => Buffer.from(bytes));
 export const contentType = fc.option(fc.constantFrom("audio/mpeg", "audio/ogg", "audio/x-test"), {
   nil: undefined,
 });

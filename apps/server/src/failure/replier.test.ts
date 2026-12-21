@@ -116,15 +116,18 @@ describe("createReplier", () => {
     ["..", "fa"],
     ["؟", "ar"],
     ["..", "it"],
-  ])("uses the preferred language for the fixed apology of letterless %s (%s)", async (text, code) => {
-    const { llm } = fakeLlm(() => Promise.reject(new Error("down")));
-    expect(await createReplier({ llm }).reply(failed, text, code)).toBe(
-      friendlyApology(failure, text, code),
-    );
-    expect(await createReplier({}).reply(failed, text, code)).toBe(
-      friendlyApology(failure, text, code),
-    );
-  });
+  ])(
+    "uses the preferred language for the fixed apology of letterless %s (%s)",
+    async (text, code) => {
+      const { llm } = fakeLlm(() => Promise.reject(new Error("down")));
+      expect(await createReplier({ llm }).reply(failed, text, code)).toBe(
+        friendlyApology(failure, text, code),
+      );
+      expect(await createReplier({}).reply(failed, text, code)).toBe(
+        friendlyApology(failure, text, code),
+      );
+    },
+  );
 
   it("never returns empty text or a tool name for any model output", async () => {
     await fc.assert(

@@ -60,10 +60,9 @@ describe("createOpenRouterStt", () => {
 
   it("sends the language when given", async () => {
     const { fetchImpl, calls } = fakeFetch(() => new Response(JSON.stringify({ text: "x" })));
-    await createOpenRouterStt({ apiKey: "k", model: "m", fetch: fetchImpl }).transcribe(
-      recording,
-      { language: "fa" },
-    );
+    await createOpenRouterStt({ apiKey: "k", model: "m", fetch: fetchImpl }).transcribe(recording, {
+      language: "fa",
+    });
 
     expect(calls[0]?.body.language).toBe("fa");
   });

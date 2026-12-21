@@ -10,7 +10,9 @@ function routingRequest(transcript: string): LlmRequest {
   return {
     system: "",
     messages: [{ role: "user", content: transcript }],
-    tools: [{ name: routeToolName, description: "", inputSchema: { type: "object", properties: {} } }],
+    tools: [
+      { name: routeToolName, description: "", inputSchema: { type: "object", properties: {} } },
+    ],
   } as unknown as LlmRequest;
 }
 
@@ -46,8 +48,12 @@ describe("clock recorded conversation", () => {
     expect(responses[0]?.content).toMatchObject([
       { type: "tool_use", name: "route_to_agent", input: { agent: "clock" } },
     ]);
-    expect(responses[1]?.content).toMatchObject([{ type: "tool_use", name: "get_time", input: {} }]);
+    expect(responses[1]?.content).toMatchObject([
+      { type: "tool_use", name: "get_time", input: {} },
+    ]);
     expect(responses[2]?.stopReason).toBe("end_turn");
-    expect(responses[2]?.content).toMatchObject([{ type: "text", text: expect.stringMatching(/\S/) }]);
+    expect(responses[2]?.content).toMatchObject([
+      { type: "text", text: expect.stringMatching(/\S/) },
+    ]);
   });
 });

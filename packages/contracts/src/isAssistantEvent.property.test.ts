@@ -35,15 +35,23 @@ const validSettingChanged = fc.oneof(
 
 const validEvent = fc.oneof(validSettingChanged, fc.constant({ type: "settings_reset" }));
 
-const anyValue = fc.oneof(fc.double(), fc.string(), fc.boolean(), fc.constant(null), fc.array(fc.integer()));
+const anyValue = fc.oneof(
+  fc.double(),
+  fc.string(),
+  fc.boolean(),
+  fc.constant(null),
+  fc.array(fc.integer()),
+);
 
-const unknownName = fc
-  .string()
-  .filter((name) => !Object.keys(settingSchemas).includes(name));
+const unknownName = fc.string().filter((name) => !Object.keys(settingSchemas).includes(name));
 
 const invalidCandidate = fc.oneof(
-  fc.tuple(unknownName, anyValue).map(([name, value]) => ({ type: "setting_changed", name, value })),
-  fc.constantFrom(...Object.keys(settingSchemas)).map((name) => ({ type: "setting_changed", name })),
+  fc
+    .tuple(unknownName, anyValue)
+    .map(([name, value]) => ({ type: "setting_changed", name, value })),
+  fc
+    .constantFrom(...Object.keys(settingSchemas))
+    .map((name) => ({ type: "setting_changed", name })),
   fc.oneof(fc.string(), fc.boolean(), fc.constant(null)).map((value) => ({
     type: "setting_changed",
     name: "speechRate",

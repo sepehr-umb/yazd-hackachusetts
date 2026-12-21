@@ -4,8 +4,7 @@ import type { Contact } from "@mahmood/contacts";
 const MAX_CLOSEST = 3;
 
 export type ContactResolution =
-  | { ok: true; name: string }
-  | { ok: false; reason: "no_match" | "ambiguous"; closest: string[] };
+  { ok: true; name: string } | { ok: false; reason: "no_match" | "ambiguous"; closest: string[] };
 
 export function resolveContact(query: string, contacts: Contact[]): ContactResolution {
   const { candidates, ambiguous } = matchContact(query, contacts);

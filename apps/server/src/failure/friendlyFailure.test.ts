@@ -93,6 +93,9 @@ describe("friendly failure", () => {
   it("still returns the original failed result from /request", async () => {
     const { result } = await failedRequest("chiama mamma");
 
-    expect(result).toEqual({ status: "failed", failure: { reason: "llm_error", message: "upstream exploded" } });
+    expect(result).toEqual({
+      status: "failed",
+      failure: { reason: "llm_error", message: "upstream exploded" },
+    });
   });
 });

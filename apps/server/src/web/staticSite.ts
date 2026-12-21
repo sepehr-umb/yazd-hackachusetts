@@ -25,10 +25,7 @@ function contentTypeOf(path: string): string {
   return contentTypes[extname(path).toLowerCase()] ?? "application/octet-stream";
 }
 
-export type Resolution =
-  | { kind: "file"; path: string }
-  | { kind: "root" }
-  | { kind: "escape" };
+export type Resolution = { kind: "file"; path: string } | { kind: "root" } | { kind: "escape" };
 
 export function resolveWithin(root: string, requestPath: string): Resolution {
   const decoded = decodeRequestPath(requestPath);

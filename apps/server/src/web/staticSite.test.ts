@@ -115,18 +115,15 @@ describe("resolveWithin", () => {
     expect(resolveWithin(root, "")).toEqual({ kind: "root" });
   });
 
-  it.each([
-    "../secret.txt",
-    "../../secret.txt",
-    "assets/../../secret.txt",
-    "..",
-    "../",
-  ])("rejects %j as an escape instead of resolving a file", (requestPath) => {
-    const resolution = resolveWithin(root, requestPath);
+  it.each(["../secret.txt", "../../secret.txt", "assets/../../secret.txt", "..", "../"])(
+    "rejects %j as an escape instead of resolving a file",
+    (requestPath) => {
+      const resolution = resolveWithin(root, requestPath);
 
-    expect(resolution.kind).toBe("escape");
-    expect(resolution).not.toHaveProperty("path", join(parent, "secret.txt"));
-  });
+      expect(resolution.kind).toBe("escape");
+      expect(resolution).not.toHaveProperty("path", join(parent, "secret.txt"));
+    },
+  );
 
   it("rejects a path whose characters cannot be decoded", () => {
     expect(resolveWithin(root, "%E0%A4%A").kind).toBe("escape");

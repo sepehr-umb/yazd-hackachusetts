@@ -40,7 +40,11 @@ const supportedLanguages: readonly string[] = ["fa", "ar", "it", "en"];
 const hasLetter = /\p{L}/u;
 
 function apologyLanguage(requestText: string, preferredLanguage?: string): Language {
-  if (!hasLetter.test(requestText) && preferredLanguage && supportedLanguages.includes(preferredLanguage)) {
+  if (
+    !hasLetter.test(requestText) &&
+    preferredLanguage &&
+    supportedLanguages.includes(preferredLanguage)
+  ) {
     return preferredLanguage as Language;
   }
   return detectLanguage(requestText);

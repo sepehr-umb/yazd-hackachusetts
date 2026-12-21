@@ -63,7 +63,10 @@ describe("isSettingName", () => {
 
   it("rejects any string that is not a registry key", () => {
     fc.assert(
-      fc.property(fc.string(), (value) => isSettingName(value) === names.includes(value as SettingName)),
+      fc.property(
+        fc.string(),
+        (value) => isSettingName(value) === names.includes(value as SettingName),
+      ),
       { numRuns: 100 },
     );
   });

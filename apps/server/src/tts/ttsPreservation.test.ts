@@ -1,6 +1,12 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
-import { maybeText, recordingFetch, responseFor, whitespace, word } from "./fixtures/ttsPreservationHelpers";
+import {
+  maybeText,
+  recordingFetch,
+  responseFor,
+  whitespace,
+  word,
+} from "./fixtures/ttsPreservationHelpers";
 import { createOpenRouterTts } from "./openRouterTts";
 import { selectTts } from "./selectTts";
 

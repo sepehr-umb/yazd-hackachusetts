@@ -27,7 +27,10 @@ function callTool(name: string, input: Record<string, unknown>): LlmResponse {
 
 function toolsReturning(output: Record<string, unknown>): ToolSet {
   const { tools } = createStubTools();
-  return { ...tools, call_contact: { name: "call_contact", execute: async () => ({ ok: true, output }) } };
+  return {
+    ...tools,
+    call_contact: { name: "call_contact", execute: async () => ({ ok: true, output }) },
+  };
 }
 
 function build(responses: LlmResponse[], tools: ToolSet = createStubTools().tools) {

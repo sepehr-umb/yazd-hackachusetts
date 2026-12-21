@@ -25,7 +25,8 @@ export async function routeRequest(
   llm: LlmClient,
   seed: string | LlmMessage[],
 ): Promise<SubAgentName | undefined> {
-  const messages: LlmMessage[] = typeof seed === "string" ? [{ role: "user", content: seed }] : seed;
+  const messages: LlmMessage[] =
+    typeof seed === "string" ? [{ role: "user", content: seed }] : seed;
   const response = await llm.complete({
     system: messages.length > 1 ? routerSystem + wholeExchangeSentence : routerSystem,
     messages,

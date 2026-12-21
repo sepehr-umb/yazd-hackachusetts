@@ -27,8 +27,12 @@ describe("createSettingsStore", () => {
 
   it("starts from defaults when storage is empty or unavailable", () => {
     const events = createEvents();
-    expect(createSettingsStore({ events: events.source, storage: localStorage }).get()).toEqual(defaultSettings);
-    expect(createSettingsStore({ events: events.source, storage: null }).get()).toEqual(defaultSettings);
+    expect(createSettingsStore({ events: events.source, storage: localStorage }).get()).toEqual(
+      defaultSettings,
+    );
+    expect(createSettingsStore({ events: events.source, storage: null }).get()).toEqual(
+      defaultSettings,
+    );
   });
 
   it("tracks events without any surface and stops after dispose", () => {
@@ -51,7 +55,11 @@ describe("createSettingsStore", () => {
     events.emit(slower);
     expect(listener).toHaveBeenCalledTimes(1);
     expect(listener).toHaveBeenCalledWith(expect.objectContaining({ speechRate: 0.8 }));
-    events.emit({ type: "setting_changed", name: "speechRate", value: 9 } as unknown as AssistantEvent);
+    events.emit({
+      type: "setting_changed",
+      name: "speechRate",
+      value: 9,
+    } as unknown as AssistantEvent);
     events.emit({ type: "state", state: "idle" });
     events.emit(slower);
     expect(listener).toHaveBeenCalledTimes(1);
@@ -66,8 +74,13 @@ describe("createSettingsStore", () => {
     const events = createEvents();
     createSettingsStore({ events: events.source, storage: localStorage });
     events.emit(slower);
-    expect(JSON.parse(localStorage.getItem(settingsStorageKey) ?? "")).toEqual({ ...defaultSettings, speechRate: 0.8 });
-    expect(createSettingsStore({ events: events.source, storage: localStorage }).get().speechRate).toBe(0.8);
+    expect(JSON.parse(localStorage.getItem(settingsStorageKey) ?? "")).toEqual({
+      ...defaultSettings,
+      speechRate: 0.8,
+    });
+    expect(
+      createSettingsStore({ events: events.source, storage: localStorage }).get().speechRate,
+    ).toBe(0.8);
     events.emit({ type: "settings_reset" });
     expect(JSON.parse(localStorage.getItem(settingsStorageKey) ?? "")).toEqual(defaultSettings);
   });
@@ -91,6 +104,10 @@ describe("createSettingsStore", () => {
     expect(listener).toHaveBeenCalledTimes(1);
     expect(written).toEqual([]);
     events.emit({ type: "setting_changed", name: "silenceWaitMs", value: 2000 });
-    expect(JSON.parse(written[0] ?? "")).toEqual({ ...defaultSettings, speechRate: 0.8, silenceWaitMs: 2000 });
+    expect(JSON.parse(written[0] ?? "")).toEqual({
+      ...defaultSettings,
+      speechRate: 0.8,
+      silenceWaitMs: 2000,
+    });
   });
 });

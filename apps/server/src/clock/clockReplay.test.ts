@@ -42,9 +42,9 @@ describe("clock replay", () => {
     const result = await orchestrator.handle(conversation.transcript);
 
     expect(result).toMatchObject({ status: "succeeded", agent: "clock" });
-    expect(bus.events.filter((event) => event.type === "agent" && event.agent === "clock")).toEqual([
-      { type: "agent", agent: "clock" },
-    ]);
+    expect(bus.events.filter((event) => event.type === "agent" && event.agent === "clock")).toEqual(
+      [{ type: "agent", agent: "clock" }],
+    );
   });
 
   it("emits get_time started followed by succeeded", async () => {
