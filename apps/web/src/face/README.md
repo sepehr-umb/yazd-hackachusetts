@@ -112,6 +112,8 @@ TypeScript decides what the face is doing. The shader only draws it. Every TypeS
 - **Life.** Random blinks, eye saccades and a slow head sway (`blink.ts`, `motion.ts`). The head nods a little with the mouth while it talks.
 - **Thought bubble.** While the assistant waits on the AI, a clay cloud pops in with a small overshoot. Its dots count up and loop: . .. ... . (`thoughtBubble.ts`, `shader/thoughtBubble.ts`).
 
+![The clay face thinking, with a clay thought bubble showing three dots](../../../../docs/face/thinking.png)
+
 ### Lip sync
 
 The mouth is driven by the sound, not a transcript. Each frame, the Web Audio `AnalyserNode` spectrum is turned into vowel formants:
@@ -158,6 +160,8 @@ Formants are physics, not language, so the same mapping reads Farsi and English.
 | `uniforms.ts`                                                         | Face params to shader uniforms                    |
 | `faceRenderer.ts`, `faceLoop.ts`                                      | WebGL2 setup and the frame loop                   |
 
+The face server behind `npm run face` is in `apps/server/src/face/`. It only turns text into speech.
+
 Every TypeScript module has a test next to it. The project has over a thousand tests, written test-first.
 
 ## What's next
@@ -171,3 +175,10 @@ Every TypeScript module has a test next to it. The project has over a thousand t
 - Inigo Quilez, [distance functions](https://iquilezles.org/articles/distfunctions/), [smooth minimum](https://iquilezles.org/articles/smin/), [soft shadows](https://iquilezles.org/articles/rmshadows/) and [normals for an SDF](https://iquilezles.org/articles/normalsSDF/).
 - Krzysztof Narkowicz, [ACES filmic tone mapping curve](https://knarkowicz.wordpress.com/2016/01/06/aces-filmic-tone-mapping-curve/).
 - [uLipSync](https://github.com/hecomi/uLipSync), [Rhubarb Lip Sync](https://github.com/DanielSWolf/rhubarb-lip-sync) and [Google xrblocks](https://github.com/google/xrblocks) for lip sync approaches. No code was copied.
+
+## Credits
+
+- **Author:** Sepehr.
+- **Course:** CS460 Computer Graphics at UMass Boston, taught by Professor Daniel Haehn.
+- **Voice:** the Farsi and English clips are made with Google Gemini text to speech through OpenRouter.
+- **AI use:** I built this with Claude (Anthropic) as an AI coding assistant. It wrote and reviewed code, tests and documentation with me, helped research lip sync, and drafted this README and the slides. I directed the design, chose the look and checked every result.
