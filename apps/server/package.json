@@ -16,6 +16,7 @@
     "tsx": "^4.23.15"
   },
   "scripts": {
+    "face": "tsx --env-file-if-exists=../../.env src/face/faceMain.ts",
     "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
     "start": "tsx --env-file-if-exists=../../.env src/main.ts"
   }

@@ -1,5 +1,7 @@
 # yazd
 
+> **CS460 graders:** the graphics project is the face. Its write-up and setup steps are in [apps/web/src/face/README.md](apps/web/src/face/README.md). Quick start: `npm install`, then `npm run face`.
+
 A voice-first assistant for people who cannot use a smartphone. Say what you want, in your own language. yazd does it and tells you out loud.
 
 Built for my grandfather. He is nearly blind and speaks Farsi. He wants to call his family without help.

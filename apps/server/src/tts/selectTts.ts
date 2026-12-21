@@ -3,7 +3,7 @@ import { createOpenRouterTts, type TtsFormat } from "./openRouterTts";
 import { createStubTts } from "./stubTts";
 import type { Tts } from "./tts";
 
-function parseFormat(value: string | undefined): TtsFormat {
+export function parseFormat(value: string | undefined): TtsFormat {
   const format = value?.trim();
   if (!format) return "mp3";
   if (format === "mp3" || format === "pcm") return format;

@@ -9,6 +9,7 @@ import { createReplier } from "./failure/replier";
 import type { LlmClient, Orchestrator } from "./orchestrator";
 import { readLanguage, readLanguageHeader, readText } from "./readRequestBody";
 import { registerSayRoute } from "./speech/sayRoute";
+import { registerSpeechRoute } from "./speech/speechRoute";
 import { createSpeaker } from "./speech/speaker";
 import { createSpeechStore } from "./speech/speechStore";
 import type { SpeechStore } from "./speech/speechStore";
@@ -118,12 +119,7 @@ export function createServer({
     return runPipeline(text, language);
   });
 
-  app.get<{ Params: { id: string } }>("/speech/:id", async (request, reply) => {
-    const audio = speech.get(request.params.id);
-    if (!audio) return reply.code(404).send();
-    return reply.type(audio.mimeType).send(audio.data);
-  });
-
+  registerSpeechRoute(app, speech);
   registerSayRoute(app, { tts, speech });
 
   if (staticDir !== undefined) registerStaticSite(app, staticDir);

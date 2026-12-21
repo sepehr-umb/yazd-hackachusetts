@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "eval": "vitest run --config vitest.eval.config.ts",
+    "face": "concurrently -n server,web -c blue,green \"npm run face -w @mahmood/server\" \"npm run face -w @mahmood/web\"",
     "dev": "concurrently -n server,web -c blue,green \"npm run dev -w @mahmood/server\" \"npm run dev -w @mahmood/web\"",
     "build": "npm run build -w @mahmood/web",
     "start": "npm run start -w @mahmood/server",

@@ -4,36 +4,80 @@ CS460 final project. A friendly claymation face for yazd, a voice assistant I'm 
 
 ![The clay face thinking, then answering in Farsi](../../../../docs/face/demo.gif)
 
-**Try it live:** [sepehr-umb.github.io/yazd-hackachusetts](https://sepehr-umb.github.io/yazd-hackachusetts/). Turn your sound on and click **speaking**. The live page plays real Farsi and English clips. Typing your own line needs the local server (below).
+**Try it live:** [sepehr-umb.github.io/yazd-hackachusetts](https://sepehr-umb.github.io/yazd-hackachusetts/). Turn your sound on and click **speaking**. To run it yourself, see [Run it](#run-it).
 
 Everything you see is one WebGL2 fragment shader. There are no meshes, no textures and no image files. The head, hair, eyes, teeth, shirt and thought bubble are all signed distance fields, raymarched per pixel.
 
 ## Run it
 
+There are three ways in. Pick the first one that fits.
+
+| Way                                                  | What you need                 | What works                                                       |
+| ---------------------------------------------------- | ----------------------------- | ---------------------------------------------------------------- |
+| [Live page](#1-live-page-no-install)                 | A browser                     | Every state, auto cycle, real Farsi and English clips            |
+| [Local, no key](#2-local-no-key)                     | Node.js                       | All of the above, plus typing a line (answered with a test clip) |
+| [Local, with a key](#3-local-with-an-openrouter-key) | Node.js and an OpenRouter key | All of the above, and he says the exact line you type            |
+
+### Requirements
+
+- **Node.js 22.12 or newer.** Check with `node -v`. Get it at [nodejs.org](https://nodejs.org).
+- **A browser with WebGL2.** Any current Chrome, Edge, Firefox or Safari.
+- **Sound on.** He talks.
+
+### 1. Live page, no install
+
+Open **[sepehr-umb.github.io/yazd-hackachusetts](https://sepehr-umb.github.io/yazd-hackachusetts/)**.
+
+### 2. Local, no key
+
 ```bash
+git clone -b face-3d https://github.com/sepehr-umb/yazd-hackachusetts.git
+cd yazd-hackachusetts
 npm install
-npm run dev -w @mahmood/web
+npm run face
 ```
 
-Open `http://localhost:5173/dev.html`. The buttons switch the face between states (idle, listening, thinking, speaking). "auto cycle" runs through them on its own.
+`npm run face` starts a small face server and opens the face in your browser. If no tab opens, go to the address Vite prints, usually `http://localhost:5173/dev.html`. Stop it with Ctrl+C.
 
-Turn your sound on. Every time the face speaks, it plays a real voice clip, Farsi then English, through the same speech player and lip sync the app uses. Browsers block sound until you click the page, so click any button first.
+### 3. Local, with an OpenRouter key
 
-### Make him say anything
-
-Type a line in the box at the top and press Enter. He thinks while the voice is made, then says it. This needs the server too, so run both:
+Do step 2, but first create a file named `.env` in the repo folder with one line:
 
 ```bash
-npm run dev
+OPENROUTER_API_KEY=your-key-here
 ```
 
-The server turns the text into speech with `POST /say`. With `OPENROUTER_API_KEY`, `TTS_MODEL` and `TTS_VOICE` set in `.env`, it uses that voice. Without a key it answers every line with the same test clip, so the page still works.
+Then run `npm run face`. The server says which mode it's in when it starts. Typed lines now use Gemini text to speech (`google/gemini-3.8-flash-tts`, voice `Charon`). To change it, add `TTS_MODEL`, `TTS_VOICE` or `TTS_FORMAT` to `.env`.
 
-Tests:
+⚠ Each typed line is a paid OpenRouter request.
+
+### Use it
+
+| Control                                                        | What it does                                                                                   |
+| -------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| **idle**, **listening**, **thinking**, **speaking**, **error** | Shows that state. **speaking** plays a real voice clip, Farsi then English on the next press   |
+| **auto cycle**                                                 | Runs through every state on its own, 5 seconds each                                            |
+| Text box + Enter                                               | He thinks while the voice is made, then says your line. Farsi or English both work. Local only |
+
+⚠ Browsers block sound until you click the page. Click any button once first.
+
+### Tests
 
 ```bash
 npm test
 ```
+
+Runs over a thousand tests in under a minute. No browser or key needed.
+
+### If something goes wrong
+
+| Problem                                          | Fix                                                                                                                                                                                               |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm install` fails or Vite says Node is too old | Install Node.js 22.12 or newer                                                                                                                                                                    |
+| The page is blank                                | Your browser has WebGL2 off. Try Chrome                                                                                                                                                           |
+| No sound                                         | Click a button first, and check the tab isn't muted                                                                                                                                               |
+| Typing a line shows an error                     | Without a key that's the test clip failing to load: check the face server is running in the terminal. With a key, the message under the box comes from OpenRouter, usually a bad key or no credit |
+| `EADDRINUSE` on port 8787                        | Something else is using port 8787, often another copy of the server. Close it and run `npm run face` again                                                                                        |
 
 To render the face to video one exact frame at a time, see [tools/face-video](../../../../tools/face-video/README.md).
 
