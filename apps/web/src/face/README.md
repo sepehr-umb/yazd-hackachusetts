@@ -4,6 +4,8 @@ CS460 final project. A friendly claymation face for yazd, a voice assistant I'm 
 
 ![The clay face thinking, then answering in Farsi](../../../../docs/face/demo.gif)
 
+**Try it live:** [sepehr-umb.github.io/yazd-hackachusetts](https://sepehr-umb.github.io/yazd-hackachusetts/). Turn your sound on and click **speaking**. The live page plays real Farsi and English clips. Typing your own line needs the local server (below).
+
 Everything you see is one WebGL2 fragment shader. There are no meshes, no textures and no image files. The head, hair, eyes, teeth, shirt and thought bubble are all signed distance fields, raymarched per pixel.
 
 ## Run it

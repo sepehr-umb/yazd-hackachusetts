@@ -14,7 +14,8 @@ import { createSayClient } from "./say/sayClient";
 import { sayLine } from "./say/sayLine";
 import { createSpeechPlayer } from "./speech/speechPlayer";
 
-const VOICES = ["/voices/fa.wav", "/voices/en.wav"];
+const ON_PAGES = import.meta.env.MODE === "pages";
+const VOICES = ["fa", "en"].map((name) => `${import.meta.env.BASE_URL}voices/${name}.wav`);
 const DWELL_MS = 5000;
 
 const canvas = document.querySelector<HTMLCanvasElement>("#face");
@@ -74,6 +75,12 @@ autoButton.addEventListener("click", () =>
 controls.append(autoButton);
 
 const client = createSayClient();
+
+if (ON_PAGES) {
+  line.disabled = true;
+  sayButton.disabled = true;
+  line.placeholder = "Typing a line needs the local server. See the README.";
+}
 
 form.addEventListener("submit", (event) => {
   event.preventDefault();
