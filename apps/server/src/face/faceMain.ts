@@ -8,6 +8,7 @@ const hasKey = Boolean(process.env.OPENROUTER_API_KEY?.trim());
 const app = createFaceServer({ tts: selectFaceTts(process.env) });
 
 await app.listen({ port, host: "127.0.0.1" });
+console.log("Open the face at http://localhost:5173/dev.html");
 console.log(
   hasKey
     ? `Face server on port ${port}, speaking typed lines with OpenRouter.`

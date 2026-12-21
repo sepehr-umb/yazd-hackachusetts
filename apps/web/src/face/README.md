@@ -37,7 +37,7 @@ npm install
 npm run face
 ```
 
-`npm run face` starts a small face server and opens the face in your browser. If no tab opens, go to the address Vite prints, usually `http://localhost:5173/dev.html`. Stop it with Ctrl+C.
+`npm run face` starts a small face server and opens the face in your browser. If no tab opens, go to **http://localhost:5173/dev.html**. Use that address, not the plain `localhost:5173` link Vite prints, which is the rest of the yazd app. Stop it with Ctrl+C.
 
 ### 3. Local, with an OpenRouter key
 
