@@ -1,5 +1,7 @@
 # yazd face
 
+> This face now has its own repo: **[sepehr-umb/yazd-face](https://github.com/sepehr-umb/yazd-face)**. Use that one. It has the latest fixes.
+
 CS460 final project. A friendly claymation face for yazd, a voice assistant I'm building for my grandfather. He is nearly blind and speaks Farsi. The face listens, thinks and talks, and its mouth reads the voice itself, so it works in any language.
 
 ![The clay face thinking, then answering in Farsi](../../../../docs/face/demo.gif)
